@@ -19,6 +19,7 @@
       --ink-muted: #5d6270;
       --border: #111318;
       --shadow: 4px 4px 0 #111318;
+      --shadow-hover: 6px 6px 0 #111318;
       --shadow-sm: 2px 2px 0 #111318;
 
       --yellow: #f2be38;
@@ -44,6 +45,7 @@
       --ink-muted: #989caa;
       --border: #3a404f;
       --shadow: 4px 4px 0 #07080a;
+      --shadow-hover: 6px 6px 0 #07080a;
       --shadow-sm: 2px 2px 0 #07080a;
 
       --console-bg: #0b0d10;
@@ -493,7 +495,8 @@
     }
 
     a.seg-bar:hover {
-      transform: translateY(-2px);
+      transform: translate(-1px, -1px);
+      box-shadow: var(--shadow);
     }
 
     .seg-cobalt { background: var(--cobalt); color: #fff; }
@@ -579,6 +582,7 @@
       gap: 1.15rem;
       position: relative;
       overflow: hidden;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
     .dossier-card::after {
@@ -704,6 +708,7 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
     .register-top {
@@ -800,6 +805,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
     .sub-card h4 {
@@ -912,9 +919,14 @@
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .tool-card:hover {
+    .dossier-card:hover,
+    .register-card:hover,
+    .sub-card:hover,
+    .tool-card:hover,
+    .manifesto-card:hover,
+    .status-panel:hover {
       transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0 #111318;
+      box-shadow: var(--shadow-hover);
     }
 
     .tool-stripe {
@@ -1019,7 +1031,7 @@
       border-radius: 14px;
       padding: 1.55rem;
       box-shadow: var(--shadow);
-      border-left: 10px solid var(--coral);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
     .manifesto-card p {
@@ -1058,6 +1070,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 0.65rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
     .status-head {
