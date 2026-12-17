@@ -1,14 +1,1675 @@
-<!doctype html><meta name=robots content=noindex><link rel=icon href=data:,><meta name=viewport content="width=device-width,initial-scale=1"><title>Gokul</title><style>body{margin:0;min-height:85dvh;display:grid;place-items:center}pre{margin:1em;white-space:pre-wrap}</style><pre><b>Gokul</b> · <a href=https://github.com/g-dev-stack>github</a>
-Thiruvananthapuram,India
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal portfolio featuring a 1M-parameter arithmetic Math LLM and a suite of free, offline-first, single-file HTML privacy tools." />
+  <title>Portfolio — Small AI Models &amp; Offline Privacy Tools</title>
+  <style>
+    /* ----------------------------------------------------------
+       Design Tokens (Dark default + crisp Light theme toggle)
+       Zero external dependencies — 100% offline-ready
+    ---------------------------------------------------------- */
+    :root {
+      --bg: #09090b;
+      --bg-elev: #0e0e12;
+      --surface: #121216;
+      --surface-2: #18181d;
+      --surface-hover: #1c1c22;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f4f4f5;
+      --text-secondary: #c4c4cc;
+      --text-muted: #8b8b96;
+      --accent: #10b981;
+      --accent-hover: #34d399;
+      --accent-soft: rgba(16, 185, 129, 0.12);
+      --accent-border: rgba(16, 185, 129, 0.30);
+      --nav-bg: rgba(9, 9, 11, 0.78);
+      --glow: radial-gradient(600px circle at 50% -10%, rgba(16, 185, 129, 0.14), transparent 65%);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.45);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
 
-Background
-Civil Engineer (GET) - Larsen&Toubro '23 - '24
-B.Tech Civil Engineering - College of Engineering Trivandrum '19 - '23
+    html[data-theme="light"] {
+      --bg: #fafafa;
+      --bg-elev: #f4f4f5;
+      --surface: #ffffff;
+      --surface-2: #f4f4f6;
+      --surface-hover: #ededf0;
+      --border: rgba(9, 9, 11, 0.09);
+      --border-strong: rgba(9, 9, 11, 0.18);
+      --text: #09090b;
+      --text-secondary: #3f3f46;
+      --text-muted: #686873;
+      --accent: #059669;
+      --accent-hover: #047857;
+      --accent-soft: rgba(5, 150, 105, 0.10);
+      --accent-border: rgba(5, 150, 105, 0.28);
+      --nav-bg: rgba(250, 250, 250, 0.82);
+      --glow: radial-gradient(650px circle at 50% -10%, rgba(16, 185, 129, 0.13), transparent 65%);
+      --shadow-sm: 0 1px 3px rgba(9, 9, 11, 0.06);
+      --shadow-lg: 0 18px 42px rgba(9, 9, 11, 0.09);
+    }
 
-Log
-Self-study break '24 - 
-Programming and Linux
-Exploring AI, ML
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-Setup
-Fedora Linux
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image: var(--glow);
+      background-repeat: no-repeat;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* ----------------------------------------------------------
+       Navigation
+    ---------------------------------------------------------- */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 62px;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 650;
+      font-size: 0.96rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .nav-link {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      padding: 0.42rem 0.72rem;
+      border-radius: 8px;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+      background: var(--surface-2);
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+
+    /* ----------------------------------------------------------
+       Hero
+    ---------------------------------------------------------- */
+    .hero {
+      padding: 4.5rem 0 3.25rem;
+      position: relative;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.34rem 0.78rem;
+      border-radius: 999px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 550;
+      letter-spacing: 0.01em;
+      margin-bottom: 1.35rem;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.15rem, 5vw, 3.6rem);
+      line-height: 1.07;
+      letter-spacing: -0.04em;
+      font-weight: 750;
+      max-width: 18ch;
+      margin-bottom: 1.15rem;
+    }
+
+    .hero h1 .muted-grad {
+      color: var(--text-muted);
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 1.8vw, 1.14rem);
+      color: var(--text-secondary);
+      max-width: 60ch;
+      line-height: 1.65;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 2.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 580;
+      padding: 0.68rem 1.18rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      transition: transform 0.14s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-accent {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .btn-accent:hover {
+      background: rgba(16, 185, 129, 0.18);
+    }
+
+    .btn-sm {
+      padding: 0.46rem 0.78rem;
+      font-size: 0.82rem;
+      border-radius: 8px;
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem;
+      max-width: 620px;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-val {
+      font-family: var(--mono);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.12rem;
+    }
+
+    /* ----------------------------------------------------------
+       Section Headers
+    ---------------------------------------------------------- */
+    section {
+      padding: 2.75rem 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .section-kicker {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    .section-title {
+      font-size: clamp(1.45rem, 2.6vw, 1.85rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+    }
+
+    .section-desc {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      max-width: 56ch;
+      margin-top: 0.35rem;
+    }
+
+    /* ----------------------------------------------------------
+       Featured Flagship Project (1M Math LLM)
+    ---------------------------------------------------------- */
+    .spotlight {
+      display: grid;
+      grid-template-columns: 1.08fr 1fr;
+      gap: 1.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease;
+    }
+
+    .spotlight:hover {
+      border-color: var(--border-strong);
+    }
+
+    .flag-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 0.26rem 0.62rem;
+      border-radius: 999px;
+      margin-bottom: 0.95rem;
+    }
+
+    .spotlight h3 {
+      font-size: 1.55rem;
+      font-weight: 720;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.65rem;
+      line-height: 1.2;
+    }
+
+    .spotlight-copy {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.65;
+      margin-bottom: 1.15rem;
+    }
+
+    .cap-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .pill {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.6rem;
+      border-radius: 7px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .spotlight-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    /* Interactive Scratchpad Terminal */
+    .terminal {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 290px;
+    }
+
+    .term-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.6rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+      flex-wrap: wrap;
+    }
+
+    .term-dots {
+      display: inline-flex;
+      gap: 0.36rem;
+      align-items: center;
+    }
+
+    .term-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--border-strong);
+    }
+
+    .term-tabs {
+      display: flex;
+      gap: 0.25rem;
+    }
+
+    .term-tab {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 0.24rem 0.55rem;
+      border-radius: 6px;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .term-tab:hover {
+      color: var(--text);
+    }
+
+    .term-tab.active {
+      background: var(--surface);
+      color: var(--accent);
+      border-color: var(--border-strong);
+    }
+
+    .term-body {
+      padding: 1rem 1.05rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      overflow-x: auto;
+      flex: 1;
+      font-variant-numeric: tabular-nums;
+      white-space: pre;
+    }
+
+    .term-prompt {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .term-accent {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .term-dim {
+      color: var(--text-muted);
+    }
+
+    .term-foot {
+      padding: 0.5rem 0.9rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Secondary Projects Row */
+    .subprojects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .subproj-card {
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .subproj-card:hover {
+      border-color: var(--accent-border);
+      transform: translateY(-2px);
+    }
+
+    .subproj-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .subproj-card h4 {
+      font-size: 1.02rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+
+    .subproj-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 0.3rem;
+    }
+
+    /* ----------------------------------------------------------
+       Offline Toolkit Controls & Grid
+    ---------------------------------------------------------- */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .filter-btn {
+      font-size: 0.82rem;
+      font-weight: 520;
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .filter-btn.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .search-wrap {
+      position: relative;
+      min-width: 220px;
+      flex: 0 1 270px;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 0.78rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.5rem 0.85rem 0.5rem 2.25rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-border);
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .tool-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+
+    .tool-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.65rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .tool-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .badge-mini {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .tool-card h3 {
+      font-size: 1.03rem;
+      font-weight: 660;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.35rem;
+    }
+
+    .tool-desc {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-bottom: 0.7rem;
+    }
+
+    .tool-replaces {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-family: var(--mono);
+    }
+
+    .tool-actions {
+      display: flex;
+      gap: 0.5rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .tool-actions .btn {
+      flex: 1;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 2.25rem 1rem;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* ----------------------------------------------------------
+       About / Philosophy & Footer
+    ---------------------------------------------------------- */
+    .about-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    .about-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-top: 0.5rem;
+    }
+
+    .contact-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.7rem 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 0.88rem;
+      font-weight: 520;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .contact-link:hover {
+      border-color: var(--accent-border);
+      transform: translateX(2px);
+    }
+
+    .contact-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .contact-meta {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+      padding: 1.75rem 0 2.5rem;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-link {
+      color: var(--text-secondary);
+      transition: color 0.15s ease;
+    }
+
+    .footer-link:hover {
+      color: var(--accent);
+    }
+
+    /* ----------------------------------------------------------
+       Modal & Toast
+    ---------------------------------------------------------- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.62);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 500px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 1.45rem;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(10px) scale(0.98);
+      transition: transform 0.18s ease;
+    }
+
+    .modal-backdrop.open .modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .modal-head h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .modal-body {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.62;
+    }
+
+    .code-box {
+      margin: 0.85rem 0;
+      padding: 0.72rem 0.85rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      word-break: break-all;
+    }
+
+    .modal-foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.6rem;
+      margin-top: 1.15rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 0.58rem 1rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 560;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 120;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ----------------------------------------------------------
+       Responsive Breakpoints
+    ---------------------------------------------------------- */
+    @media (max-width: 920px) {
+      .spotlight,
+      .about-card {
+        grid-template-columns: 1fr;
+      }
+
+      .tools-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding: 3rem 0 2.25rem;
+      }
+
+      .nav-links .nav-link {
+        padding: 0.36rem 0.52rem;
+        font-size: 0.82rem;
+      }
+
+      .tools-grid,
+      .subprojects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-strip {
+        gap: 0.5rem;
+      }
+
+      .stat-val {
+        font-size: 1.15rem;
+      }
+
+      .spotlight,
+      .about-card {
+        padding: 1.25rem;
+      }
+
+      .search-wrap {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="nav-wrap">
+    <div class="container nav">
+      <a href="#top" class="brand" aria-label="Home">
+        <span class="brand-mark" id="brandInitials">YN</span>
+        <span id="brandName">Your Name</span>
+      </a>
+
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#projects" class="nav-link">Projects</a>
+          <a href="#tools" class="nav-link">Tools</a>
+          <a href="#about" class="nav-link">About</a>
+        </nav>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <svg id="themeIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+
+    <!-- Hero -->
+    <section class="hero" aria-label="Introduction">
+      <div class="eyebrow">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>Open Source · Local-First · Zero Bloat</span>
+      </div>
+
+      <h1>
+        Small AI models <span class="muted-grad">&amp;</span><br />
+        offline privacy tools.
+      </h1>
+
+      <p class="hero-sub">
+        I build compact machine learning models from scratch to explore reasoning, alongside fast, single-file HTML utilities that replace bloated, paid, or tracking-heavy websites—free to run in the browser or save offline forever.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">
+          <span>Explore Projects</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <a href="#tools" class="btn btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Open Toolkit</span>
+        </a>
+      </div>
+
+      <div class="stats-strip" aria-label="Quick highlights">
+        <div>
+          <div class="stat-val">1M</div>
+          <div class="stat-label">Param math LLM</div>
+        </div>
+        <div>
+          <div class="stat-val" id="toolCountStat">5</div>
+          <div class="stat-label">Single-file HTML tools</div>
+        </div>
+        <div>
+          <div class="stat-val">0</div>
+          <div class="stat-label">Ads, logins, or trackers</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Priority 1: Career & Research Projects -->
+    <section id="projects" aria-labelledby="projects-heading">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">01 / Career &amp; Research</span>
+          <h2 class="section-title" id="projects-heading">Featured Projects</h2>
+          <p class="section-desc">Deep-dive engineering work, experiments, and long-term technical goals.</p>
+        </div>
+      </div>
+
+      <!-- Flagship Spotlight: 1M-Parameter Math LLM -->
+      <article class="spotlight">
+        <div>
+          <span class="flag-tag">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            Flagship Project
+          </span>
+
+          <h3>1M-Parameter Arithmetic Math LLM</h3>
+          <p class="spotlight-copy">
+            A compact transformer trained strictly on math and logic—<strong>no English, only pure arithmetic equations</strong>. It learns to compute multi-digit operations accurately by generating its own step-by-step scratchpad before outputting the final answer.
+          </p>
+
+          <div class="cap-grid" aria-label="Model capabilities">
+            <span class="pill">&le;10-digit + / &minus;</span>
+            <span class="pill">&le;5&times;5 multiplication</span>
+            <span class="pill">10-digit &divide; 3-digit</span>
+            <span class="pill">Scratchpad reasoning</span>
+            <span class="pill">Pure equation tokens</span>
+          </div>
+
+          <div class="spotlight-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="mathRepoBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              <span>View Repository</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="mathSpecsBtn">
+              <span>Model Breakdown</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Scratchpad Terminal -->
+        <div class="terminal" aria-label="Interactive scratchpad trace preview">
+          <div class="term-bar">
+            <div class="term-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="term-tabs" role="tablist" aria-label="Arithmetic operation examples">
+              <button type="button" class="term-tab active" role="tab" aria-selected="true" data-op="add">10d +</button>
+              <button type="button" class="term-tab" role="tab" aria-selected="false" data-op="mul">5&times;5 &times;</button>
+              <button type="button" class="term-tab" role="tab" aria-selected="false" data-op="div">10&divide;3 &divide;</button>
+            </div>
+          </div>
+          <div class="term-body" id="scratchpadView"></div>
+          <div class="term-foot">
+            <span>Illustrative scratchpad trace</span>
+            <span id="scratchpadTag">10-digit addition</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Secondary Career/Goal Project Slots -->
+      <div class="subprojects-grid" id="subprojectsGrid"></div>
+    </section>
+
+    <!-- Priority 2: Offline Single-File Toolkit -->
+    <section id="tools" aria-labelledby="tools-heading">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">02 / Offline Single-File Toolkit</span>
+          <h2 class="section-title" id="tools-heading">Zero-Bloat Browser Utilities</h2>
+          <p class="section-desc">
+            Self-contained single <code style="font-family:var(--mono);font-size:0.86em;">.html</code> replacements for paid or cluttered websites. Run them right here or download the file to use offline forever.
+          </p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-row" id="filterRow" role="group" aria-label="Filter tools by category">
+          <button type="button" class="filter-btn active" data-filter="All">All</button>
+          <button type="button" class="filter-btn" data-filter="Files & PDF">Files &amp; PDF</button>
+          <button type="button" class="filter-btn" data-filter="Security">Security</button>
+          <button type="button" class="filter-btn" data-filter="Productivity">Productivity</button>
+        </div>
+
+        <label class="search-wrap" aria-label="Search tools">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="toolSearch" class="search-input" placeholder="Search tools..." autocomplete="off" />
+        </label>
+      </div>
+
+      <div class="tools-grid" id="toolsGrid"></div>
+    </section>
+
+    <!-- About / Philosophy -->
+    <section id="about" aria-labelledby="about-heading">
+      <div class="about-card">
+        <div>
+          <span class="section-kicker">03 / About</span>
+          <h2 class="section-title" id="about-heading">Why build this way?</h2>
+          <p>
+            Most simple web tasks shouldn't require creating an account, watching ads, or uploading private files to a stranger's server. Everything in the toolkit above runs 100% locally inside a single HTML file—while my flagship projects push how far compact, focused engineering can go.
+          </p>
+        </div>
+
+        <div class="contact-grid" id="contactLinks"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span id="footerCopy">&copy; 2026 Your Name &middot; Built with pure HTML, CSS &amp; JS.</span>
+      <a href="#top" class="footer-link">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Reusable In-Page Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle">Details</h3>
+        <button type="button" class="icon-btn" id="modalClose" aria-label="Close modal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =====================================================================
+       EASY CONFIGURATION — Edit these values once before uploading to GitHub
+       Set LIVE_MODE: true once you place your real .html tools in /tools/
+    ===================================================================== */
+    const SITE_CONFIG = {
+      name: "Your Name",
+      initials: "YN",
+      githubUsername: "yourusername",
+      githubUrl: "https://github.com/yourusername",
+      linkedinUrl: "https://linkedin.com/in/yourusername",
+      email: "you@example.com",
+      mathLlmRepoUrl: "https://github.com/yourusername/1m-math-llm",
+      LIVE_MODE: false // Flip to true on GitHub Pages once tools/*.html exist
+    };
+
+    const SCRATCHPAD_EXAMPLES = {
+      add: {
+        label: "10-digit addition",
+        lines: [
+          { type: "prompt", text: "IN  : 4829104756+3918274658=" },
+          { type: "dim",    text: "PAD : [c0] 6+8=14->4 c1 | 5+5+1=11->1 c1" },
+          { type: "dim",    text: "      [c1] 7+6+1=14->4 c1 | 4+4+1=9  c0" },
+          { type: "dim",    text: "      [c0] 0+7=7 c0 | 1+2=3 c0 | 9+8=17->7 c1" },
+          { type: "dim",    text: "      [c1] 2+1+1=4 c0 | 8+9=17->7 c1 | 4+3+1=8" },
+          { type: "accent", text: "OUT : 8747379414" }
+        ]
+      },
+      mul: {
+        label: "5x5 multiplication",
+        lines: [
+          { type: "prompt", text: "IN  : 48213*12045=" },
+          { type: "dim",    text: "PAD : 48213*5     =    241065" },
+          { type: "dim",    text: "      48213*40    =   1928520  (+ 2169585)" },
+          { type: "dim",    text: "      48213*0     =         0" },
+          { type: "dim",    text: "      48213*2000  =  96426000  (+98595585)" },
+          { type: "dim",    text: "      48213*10000 = 482130000" },
+          { type: "accent", text: "OUT : 580725585" }
+        ]
+      },
+      div: {
+        label: "10-digit / 3-digit",
+        lines: [
+          { type: "prompt", text: "IN  : 9482716350/245=" },
+          { type: "dim",    text: "PAD : 948/245=3 r213 -> 2132/245=8 r172" },
+          { type: "dim",    text: "      1727/245=7 r12 -> 121/245=0 r121" },
+          { type: "dim",    text: "      1216/245=4 r236 -> 2363/245=9 r158" },
+          { type: "dim",    text: "      1585/245=6 r115 -> 1150/245=4 r170" },
+          { type: "accent", text: "OUT : Q=38704964  R=170" }
+        ]
+      }
+    };
+
+    const SECONDARY_PROJECTS = [
+      {
+        title: "Next Goal / Career Project",
+        tag: "Slot 02",
+        desc: "Reserve this card for another AI, systems, or research project you want recruiters and collaborators to notice right away.",
+        actionLabel: "How to customize"
+      },
+      {
+        title: "Open-Source Experiment",
+        tag: "Slot 03",
+        desc: "Highlight a favorite weekend build, CLI tool, benchmark, or technical write-up straight from your GitHub repositories.",
+        actionLabel: "How to customize"
+      }
+    ];
+
+    const TOOLS = [
+      {
+        id: "image-resizer",
+        name: "Image Resizer",
+        category: "Files & PDF",
+        file: "tools/image-resizer.html",
+        desc: "Resize, crop, and compress images locally in seconds—no uploads, watermarks, or file limits.",
+        replaces: "Replaces bloated online converters",
+        icon: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>`
+      },
+      {
+        id: "pdf-editor",
+        name: "PDF Editor",
+        category: "Files & PDF",
+        file: "tools/pdf-editor.html",
+        desc: "Merge, split, reorder, and edit PDF pages directly on your device with full privacy.",
+        replaces: "Replaces paid PDF web suites",
+        icon: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 13H8"/><path d="M16 17H8"/><path d="M16 13h-2"/></svg>`
+      },
+      {
+        id: "qr-generator",
+        name: "QR Generator",
+        category: "Productivity",
+        file: "tools/qr-generator.html",
+        desc: "Generate crisp, downloadable QR codes instantly with zero sign-ups, ads, or expiring redirects.",
+        replaces: "Replaces ad-heavy QR generators",
+        icon: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>`
+      },
+      {
+        id: "encryptor-checksum",
+        name: "Encryptor & Checksum",
+        category: "Security",
+        file: "tools/encryptor-checksum.html",
+        desc: "Encrypt files locally in your browser and verify SHA-256 checksums before sharing or installing.",
+        replaces: "Replaces untrusted upload sites",
+        icon: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>`
+      },
+      {
+        id: "resume-builder",
+        name: "Resume Builder",
+        category: "Productivity",
+        file: "tools/resume-builder.html",
+        desc: "Draft a clean, ATS-friendly resume entirely offline and export straight to PDF—no paywall at download.",
+        replaces: "Replaces paywalled resume makers",
+        icon: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>`
+      }
+    ];
+
+    /* ----------------------------------------------------------
+       State & Helpers
+    ---------------------------------------------------------- */
+    let activeFilter = "All";
+    let searchQuery = "";
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2300);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("Copied to clipboard")).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Copied to clipboard");
+      } catch (e) {
+        showToast("Select and copy manually");
+      }
+      document.body.removeChild(ta);
+    }
+
+    /* ----------------------------------------------------------
+       Theme Toggle (safe localStorage)
+    ---------------------------------------------------------- */
+    const sunIcon = `<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>`;
+    const moonIcon = `<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>`;
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      document.getElementById("themeIcon").innerHTML = theme === "dark" ? sunIcon : moonIcon;
+      try {
+        localStorage.setItem("portfolio-theme", theme);
+      } catch (e) { /* ignore storage errors */ }
+    }
+
+    (function initTheme() {
+      let saved = "dark";
+      try {
+        const stored = localStorage.getItem("portfolio-theme");
+        if (stored === "light" || stored === "dark") saved = stored;
+      } catch (e) { /* ignore */ }
+      applyTheme(saved);
+    })();
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+
+    /* ----------------------------------------------------------
+       Modal Logic
+    ---------------------------------------------------------- */
+    const backdrop = document.getElementById("modalBackdrop");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const modalFoot = document.getElementById("modalFoot");
+
+    function openModal({ title, bodyHtml, buttons }) {
+      modalTitle.textContent = title;
+      modalBody.innerHTML = bodyHtml;
+      modalFoot.innerHTML = "";
+      (buttons || [{ label: "Close", cls: "btn-secondary", onClick: closeModal }]).forEach((b) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `btn btn-sm ${b.cls || "btn-secondary"}`;
+        btn.textContent = b.label;
+        btn.addEventListener("click", b.onClick);
+        modalFoot.appendChild(btn);
+      });
+      backdrop.classList.add("open");
+    }
+
+    function closeModal() {
+      backdrop.classList.remove("open");
+    }
+
+    document.getElementById("modalClose").addEventListener("click", closeModal);
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    /* ----------------------------------------------------------
+       Populate Brand & Contact Links
+    ---------------------------------------------------------- */
+    function initProfile() {
+      document.getElementById("brandName").textContent = SITE_CONFIG.name;
+      document.getElementById("brandInitials").textContent = SITE_CONFIG.initials;
+      document.getElementById("footerCopy").textContent = `© 2026 ${SITE_CONFIG.name} · Built with pure HTML, CSS & JS.`;
+      document.getElementById("toolCountStat").textContent = String(TOOLS.length);
+
+      const contacts = [
+        {
+          label: "GitHub",
+          meta: `@${SITE_CONFIG.githubUsername}`,
+          url: SITE_CONFIG.githubUrl,
+          icon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>`
+        },
+        {
+          label: "LinkedIn",
+          meta: "Profile",
+          url: SITE_CONFIG.linkedinUrl,
+          icon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>`
+        },
+        {
+          label: "Email",
+          meta: SITE_CONFIG.email,
+          url: `mailto:${SITE_CONFIG.email}`,
+          isEmail: true,
+          icon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`
+        }
+      ];
+
+      const wrap = document.getElementById("contactLinks");
+      wrap.innerHTML = "";
+      contacts.forEach((c) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "contact-link";
+        btn.innerHTML = `
+          <span class="contact-left">${c.icon}<span>${c.label}</span></span>
+          <span class="contact-meta">${c.meta}</span>
+        `;
+        btn.addEventListener("click", () => {
+          if (SITE_CONFIG.LIVE_MODE) {
+            window.open(c.url, c.isEmail ? "_self" : "_blank", "noopener");
+          } else {
+            openModal({
+              title: `Connect via ${c.label}`,
+              bodyHtml: `<p>Update <strong>SITE_CONFIG</strong> at the top of this file's script to link your real ${c.label} destination:</p><div class="code-box">${c.url}</div>`,
+              buttons: [
+                { label: "Copy Value", cls: "btn-accent", onClick: () => copyText(c.isEmail ? SITE_CONFIG.email : c.url) },
+                { label: "Close", cls: "btn-secondary", onClick: closeModal }
+              ]
+            });
+          }
+        });
+        wrap.appendChild(btn);
+      });
+    }
+
+    /* ----------------------------------------------------------
+       Math LLM Scratchpad Terminal & Buttons
+    ---------------------------------------------------------- */
+    function renderScratchpad(opKey) {
+      const data = SCRATCHPAD_EXAMPLES[opKey];
+      const view = document.getElementById("scratchpadView");
+      const tag = document.getElementById("scratchpadTag");
+      tag.textContent = data.label;
+      view.innerHTML = data.lines.map((line) => {
+        const cls = line.type === "prompt" ? "term-prompt" : line.type === "accent" ? "term-accent" : "term-dim";
+        return `<span class="${cls}">${line.text}</span>`;
+      }).join("\n");
+    }
+
+    document.querySelectorAll(".term-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".term-tab").forEach((t) => {
+          t.classList.remove("active");
+          t.setAttribute("aria-selected", "false");
+        });
+        tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
+        renderScratchpad(tab.dataset.op);
+      });
+    });
+
+    document.getElementById("mathRepoBtn").addEventListener("click", () => {
+      if (SITE_CONFIG.LIVE_MODE) {
+        window.open(SITE_CONFIG.mathLlmRepoUrl, "_blank", "noopener");
+      } else {
+        openModal({
+          title: "1M-Parameter Math LLM Repository",
+          bodyHtml: `<p>Replace <code>mathLlmRepoUrl</code> in <strong>SITE_CONFIG</strong> with your actual GitHub repository link, then set <code>LIVE_MODE: true</code>.</p><div class="code-box">${SITE_CONFIG.mathLlmRepoUrl}</div>`,
+          buttons: [
+            { label: "Copy URL", cls: "btn-accent", onClick: () => copyText(SITE_CONFIG.mathLlmRepoUrl) },
+            { label: "Close", cls: "btn-secondary", onClick: closeModal }
+          ]
+        });
+      }
+    });
+
+    document.getElementById("mathSpecsBtn").addEventListener("click", () => {
+      openModal({
+        title: "1M-Parameter Math LLM Breakdown",
+        bodyHtml: `
+          <p><strong>Design focus:</strong> Minimalist arithmetic transformer trained exclusively on structured math and logic—no natural language vocabulary.</p>
+          <div class="code-box">Params:    ~1M
+Input:     Pure arithmetic equations (no English)
+Reasoning: Self-generated scratchpad steps
+Add / Sub: Up to 10-digit operands
+Multiply:  Up to 5x5-digit operands
+Divide:    Up to 10-digit dividend / 3-digit divisor</div>
+          <p style="font-size:0.84rem;color:var(--text-muted);">Tip: You can later export the weights to ONNX / WebAssembly (usually just a few MB) and embed a live browser inference box right inside this card on GitHub Pages.</p>
+        `,
+        buttons: [{ label: "Done", cls: "btn-primary", onClick: closeModal }]
+      });
+    });
+
+    /* ----------------------------------------------------------
+       Secondary Project Slots
+    ---------------------------------------------------------- */
+    function renderSubprojects() {
+      const grid = document.getElementById("subprojectsGrid");
+      grid.innerHTML = "";
+      SECONDARY_PROJECTS.forEach((p) => {
+        const card = document.createElement("article");
+        card.className = "subproj-card";
+        card.innerHTML = `
+          <div>
+            <div class="subproj-top">
+              <h4>${p.title}</h4>
+              <span class="badge-mini">${p.tag}</span>
+            </div>
+            <p>${p.desc}</p>
+          </div>
+          <div>
+            <button type="button" class="btn btn-secondary btn-sm">${p.actionLabel}</button>
+          </div>
+        `;
+        card.querySelector("button").addEventListener("click", () => {
+          openModal({
+            title: `Customize ${p.tag}`,
+            bodyHtml: `<p>Edit the <code>SECONDARY_PROJECTS</code> array in this file's <code>&lt;script&gt;</code> block to replace this card with your own project title, summary, and GitHub link—or delete the slot to keep just your flagship Math LLM.</p>`,
+            buttons: [{ label: "Got it", cls: "btn-primary", onClick: closeModal }]
+          });
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    /* ----------------------------------------------------------
+       Tools Grid Rendering, Filtering & Search
+    ---------------------------------------------------------- */
+    function renderTools() {
+      const grid = document.getElementById("toolsGrid");
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = TOOLS.filter((t) => {
+        const matchCat = activeFilter === "All" || t.category === activeFilter;
+        const matchText = !q ||
+          t.name.toLowerCase().includes(q) ||
+          t.desc.toLowerCase().includes(q) ||
+          t.category.toLowerCase().includes(q) ||
+          t.replaces.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      grid.innerHTML = "";
+      if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "No tools match your search. Try clearing the filter.";
+        grid.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach((tool) => {
+        const card = document.createElement("article");
+        card.className = "tool-card";
+        card.innerHTML = `
+          <div>
+            <div class="tool-head">
+              <span class="tool-icon" aria-hidden="true">${tool.icon}</span>
+              <span class="badge-mini">100% Offline</span>
+            </div>
+            <h3>${tool.name}</h3>
+            <p class="tool-desc">${tool.desc}</p>
+            <div class="tool-replaces">${tool.replaces}</div>
+          </div>
+          <div class="tool-actions">
+            <button type="button" class="btn btn-primary btn-sm" data-action="launch">Open Live</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-action="download">Download .html</button>
+          </div>
+        `;
+
+        card.querySelector('[data-action="launch"]').addEventListener("click", () => handleToolAction(tool, "launch"));
+        card.querySelector('[data-action="download"]').addEventListener("click", () => handleToolAction(tool, "download"));
+        grid.appendChild(card);
+      });
+    }
+
+    function handleToolAction(tool, mode) {
+      if (SITE_CONFIG.LIVE_MODE) {
+        if (mode === "launch") {
+          window.open(tool.file, "_blank", "noopener");
+        } else {
+          const a = document.createElement("a");
+          a.href = tool.file;
+          a.download = tool.file.split("/").pop();
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast(`Downloading ${tool.name}`);
+        }
+        return;
+      }
+
+      const actionDesc = mode === "launch"
+        ? `will open this tool directly in the browser from your GitHub Pages repo:`
+        : `will trigger a direct single-file offline download using the HTML <code>download</code> attribute:`;
+
+      openModal({
+        title: `${tool.name} — Ready to Link`,
+        bodyHtml: `
+          <p>Once you upload your single-file HTML tool to your GitHub repo at the path below and set <code>LIVE_MODE: true</code>, this button ${actionDesc}</p>
+          <div class="code-box">${tool.file}</div>
+          <p style="font-size:0.82rem;color:var(--text-muted);">No extra build step required—every file in <code>/tools/</code> works both online and saved locally.</p>
+        `,
+        buttons: [
+          { label: "Copy Path", cls: "btn-accent", onClick: () => copyText(tool.file) },
+          { label: "Close", cls: "btn-secondary", onClick: closeModal }
+        ]
+      });
+    }
+
+    document.getElementById("filterRow").addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeFilter = btn.dataset.filter;
+      renderTools();
+    });
+
+    document.getElementById("toolSearch").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderTools();
+    });
+
+    /* ----------------------------------------------------------
+       Boot
+    ---------------------------------------------------------- */
+    initProfile();
+    renderScratchpad("add");
+    renderSubprojects();
+    renderTools();
+  </script>
+</body>
+</html>
