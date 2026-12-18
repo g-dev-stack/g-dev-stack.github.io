@@ -3,123 +3,101 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Gokul — 1M-parameter arithmetic Math LLM and 7 free, offline-first single-file HTML privacy tools." />
-  <title>Gokul — Small AI Models &amp; Offline Privacy Tools</title>
+  <meta name="description" content="Gokul K L — 1M-parameter arithmetic Math LLM and 7 free, offline-first single-file HTML privacy tools." />
+  <title>Gokul K L — Tiny AI Models &amp; Offline Privacy Tools</title>
   <style>
-    /* ==========================================================
-       Illustrated Field-Guide + Modern Rounded Aesthetic
-       Minimal, airy layout · Warm gouache palette · Numerals 1–7
-       100% self-contained & offline-ready
-    ========================================================== */
+    /* ============================================================
+       APPLE macOS NATIVE UI — CLEAN NATURAL PALETTE
+       Translucent Glass · Squircle Badges · Segmented Controls
+       100% Self-Contained Offline Single-File
+       ============================================================ */
     :root {
-      --bg: #ffffff;
-      --bg-warm: #faf7f0;
-      --surface: #ffffff;
-      --surface-soft: #f5f1e8;
-      --ink: #26231f;
-      --ink-soft: #544e46;
-      --ink-muted: #7a7368;
-      --border: rgba(38, 35, 31, 0.11);
-      --border-soft: rgba(38, 35, 31, 0.07);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-      /* Field-Guide Gouache Palette */
-      --sky: #4a8ac0;
-      --sky-soft: #e6f2fb;
-      --sky-ink: #1e4b73;
+      /* Clean Natural macOS Palette (Light) */
+      --bg: #f5f5f7;
+      --glass-menubar: rgba(245, 245, 247, 0.82);
+      --glass-card: #ffffff;
+      --glass-card-hover: #ffffff;
+      --glass-outline: rgba(0, 0, 0, 0.065);
+      --glass-track: rgba(0, 0, 0, 0.055);
+      --glass-thumb: #ffffff;
+      --control-bg: rgba(0, 0, 0, 0.045);
+      --control-hover: rgba(0, 0, 0, 0.085);
 
-      --sage: #638b46;
-      --sage-soft: #ecf4e5;
-      --sage-ink: #2e4c1b;
+      --text: #1d1d1f;
+      --text-muted: #515154;
+      --text-subtle: #86868b;
 
-      --ochre: #d1962b;
-      --ochre-soft: #fdf3dc;
-      --ochre-ink: #6a4508;
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --accent-active: #0066cc;
+      --accent-fg: #ffffff;
+      --accent-soft: rgba(0, 113, 227, 0.10);
 
-      --coral: #cd5f4a;
-      --coral-soft: #fcece7;
-      --coral-ink: #6f291c;
+      --squircle-bg: linear-gradient(160deg, #3b93ee, #0071e3);
 
-      --sand: #9e7b4f;
-      --sand-soft: #f4ece1;
-      --sand-ink: #4f3a1f;
+      --success: #248a3d;
+      --success-bg: rgba(52, 199, 89, 0.13);
 
-      --teal: #458983;
-      --teal-soft: #e5f3f1;
-      --teal-ink: #1b4945;
+      /* macOS Terminal Console */
+      --term-bg: #1c1c1e;
+      --term-bar: #2c2c2e;
+      --term-text: #f5f5f7;
+      --term-muted: #98989d;
 
-      --pad-bg: #262420;
-      --pad-bar: #34312b;
-      --pad-text: #f7f3ea;
-      --pad-muted: #beb6a6;
+      /* Subtle Natural Elevation */
+      --shadow-win: 0 18px 44px -16px rgba(0, 0, 0, 0.16), 0 2px 8px rgba(0, 0, 0, 0.06);
+      --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.03);
+      --shadow-card-hover: 0 12px 28px -8px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+      --shadow-thumb: 0 1px 3px rgba(0, 0, 0, 0.10), 0 0.5px 1px rgba(0, 0, 0, 0.06);
+      --shadow-sheet: 0 24px 64px rgba(0, 0, 0, 0.18), 0 0 0 0.5px rgba(0, 0, 0, 0.08);
 
-      --nav-bg: rgba(255, 255, 255, 0.9);
-      --hill-far: #dcecf7;
-      --hill-mid: #cfe1bc;
-      --hill-near: #a7c986;
-      --hill-front: #8fb86d;
-      --sun-fill: #f1cf77;
-      --sun-halo: rgba(241, 207, 119, 0.24);
-      --cloud-fill: #e9f2f8;
-      --sky-dot: #8ec1e6;
-      --shadow-1: 0 2px 12px rgba(38, 35, 31, 0.04);
-      --shadow-2: 0 10px 26px rgba(38, 35, 31, 0.09);
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
-
-      --sans: "Google Sans", "Nunito", ui-rounded, Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius-win: 14px;
+      --radius-card: 16px;
+      --radius-ctrl: 9px;
+      --radius-pill: 999px;
     }
 
     html[data-theme="dark"] {
-      --bg: #171916;
-      --bg-warm: #1f221d;
-      --surface: #222620;
-      --surface-soft: #2a2f27;
-      --ink: #f3efe6;
-      --ink-soft: #cbc5b8;
-      --ink-muted: #989285;
-      --border: rgba(243, 239, 230, 0.14);
-      --border-soft: rgba(243, 239, 230, 0.08);
+      --bg: #121214;
+      --glass-menubar: rgba(18, 18, 20, 0.82);
+      --glass-card: #1c1c1e;
+      --glass-card-hover: #242426;
+      --glass-outline: rgba(255, 255, 255, 0.08);
+      --glass-track: rgba(255, 255, 255, 0.08);
+      --glass-thumb: #3a3a3c;
+      --control-bg: rgba(255, 255, 255, 0.08);
+      --control-hover: rgba(255, 255, 255, 0.14);
 
-      --sky: #7cb4e2;
-      --sky-soft: #203240;
-      --sky-ink: #d4e8f9;
+      --text: #f5f5f7;
+      --text-muted: #a1a1a6;
+      --text-subtle: #6e6e73;
 
-      --sage: #94bd74;
-      --sage-soft: #24331b;
-      --sage-ink: #dceccf;
+      --accent: #2997ff;
+      --accent-hover: #47a7ff;
+      --accent-active: #147ce5;
+      --accent-fg: #ffffff;
+      --accent-soft: rgba(41, 151, 255, 0.16);
 
-      --ochre: #e8b75a;
-      --ochre-soft: #3a2f19;
-      --ochre-ink: #fbe9c2;
+      --squircle-bg: linear-gradient(160deg, #47a7ff, #0071e3);
 
-      --coral: #e48470;
-      --coral-soft: #3d241f;
-      --coral-ink: #fadad3;
+      --success: #30d158;
+      --success-bg: rgba(48, 209, 88, 0.15);
 
-      --sand: #c6a57a;
-      --sand-soft: #332a1f;
-      --sand-ink: #efe2d1;
+      --term-bg: #161618;
+      --term-bar: #232325;
+      --term-text: #f5f5f7;
+      --term-muted: #8e8e93;
 
-      --teal: #79beb7;
-      --teal-soft: #1d3331;
-      --teal-ink: #d3efec;
-
-      --pad-bg: #111310;
-      --pad-bar: #1a1d19;
-      --pad-text: #f3efe6;
-      --pad-muted: #a6a092;
-
-      --nav-bg: rgba(23, 25, 22, 0.9);
-      --hill-far: #1e282e;
-      --hill-mid: #24311e;
-      --hill-near: #2e3f24;
-      --hill-front: #3b502d;
-      --sun-fill: #d4a64a;
-      --sun-halo: rgba(212, 166, 74, 0.14);
-      --cloud-fill: #242a2d;
-      --sky-dot: #5b87a8;
-      --shadow-1: 0 2px 12px rgba(0, 0, 0, 0.25);
-      --shadow-2: 0 10px 26px rgba(0, 0, 0, 0.38);
+      --shadow-win: 0 22px 54px -16px rgba(0, 0, 0, 0.6), 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+      --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-card-hover: 0 12px 28px -8px rgba(0, 0, 0, 0.45);
+      --shadow-thumb: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-sheet: 0 28px 70px rgba(0, 0, 0, 0.68), 0 0 0 0.5px rgba(255, 255, 255, 0.12);
     }
 
     *, *::before, *::after {
@@ -130,751 +108,859 @@
 
     html {
       scroll-behavior: smooth;
-      font-size: 16px;
+      font-size: 14px;
       -webkit-text-size-adjust: 100%;
     }
 
     body {
-      font-family: var(--sans);
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.6;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
       min-height: 100vh;
       overflow-x: hidden;
-      transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 260ms ease, color 260ms ease;
     }
 
     a { color: inherit; text-decoration: none; }
-    button { font-family: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+    button, input { font-family: inherit; font-size: inherit; color: inherit; }
+    button { background: none; border: none; cursor: pointer; }
 
+    .page-shell {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: clip;
+    }
+
+    /* ----------------------------------------------------------
+       Authentic macOS Menu Bar
+    ---------------------------------------------------------- */
+    .mac-menubar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 36px;
+      width: 100%;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--glass-menubar);
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      border-bottom: 0.5px solid var(--glass-outline);
+      user-select: none;
+      font-size: 13px;
+    }
+
+    .mb-left {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .mb-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: background-color 140ms ease;
+    }
+
+    .mb-brand:hover {
+      background: var(--glass-track);
+    }
+
+    .mb-item {
+      font-weight: 500;
+      color: var(--text);
+      opacity: 0.85;
+      padding: 3px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: background-color 140ms ease, opacity 140ms ease;
+    }
+
+    .mb-item:hover {
+      background: var(--glass-track);
+      opacity: 1;
+    }
+
+    .mb-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .mb-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--success-bg);
+      color: var(--success);
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .mb-icon-btn {
+      height: 24px;
+      padding: 0 7px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 500;
+      opacity: 0.86;
+      transition: background-color 140ms ease, opacity 140ms ease;
+      white-space: nowrap;
+    }
+
+    .mb-icon-btn:hover {
+      background: var(--glass-track);
+      opacity: 1;
+    }
+
+    /* Container */
     .container {
       width: 100%;
       max-width: 960px;
       margin: 0 auto;
-      padding: 0 1.5rem;
+      padding: 0 22px;
     }
 
-    /* ----------------------------------------------------------
-       Minimal Navigation Bar
-    ---------------------------------------------------------- */
-    .top-bar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: var(--nav-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1.5px dashed var(--border);
-    }
-
-    .nav {
-      height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .brand {
+    /* macOS Window Traffic Lights */
+    .traffic-lights {
       display: inline-flex;
       align-items: center;
-      gap: 0.6rem;
-      font-size: 1.12rem;
-      font-weight: 850;
-      letter-spacing: -0.03em;
-      white-space: nowrap;
+      gap: 7px;
+      flex-shrink: 0;
     }
 
-    .brand-leaf {
-      width: 30px;
-      height: 30px;
-      border-radius: 10px 15px 10px 15px;
-      background: var(--sage);
-      color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.92rem;
-      font-weight: 850;
+    .tl-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.16);
     }
 
-    .nav-center {
-      display: flex;
-      align-items: center;
-      gap: 0.35rem;
+    .tl-red { background: #ff5f57; }
+    .tl-yellow { background: #febc2e; }
+    .tl-green { background: #28c840; }
+
+    /* macOS Glass Surface Base */
+    .mac-card {
+      background: var(--glass-card);
+      backdrop-filter: blur(26px) saturate(170%);
+      -webkit-backdrop-filter: blur(26px) saturate(170%);
+      border: 0.5px solid var(--glass-outline);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      transition: transform 200ms var(--ease), box-shadow 200ms var(--ease), background-color 200ms var(--ease);
     }
 
-    .nav-link {
-      font-size: 0.88rem;
-      font-weight: 660;
-      color: var(--ink-soft);
-      padding: 0.4rem 0.8rem;
-      border-radius: 999px;
-      transition: background-color 0.18s var(--ease), color 0.18s var(--ease);
-    }
-
-    .nav-link:hover {
-      background: var(--surface-soft);
-      color: var(--ink);
-    }
-
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    .icon-btn {
+    /* macOS Buttons */
+    .mac-btn {
+      height: 34px;
+      padding: 0 16px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 560;
+      letter-spacing: -0.01em;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.38rem;
-      height: 36px;
-      padding: 0 0.8rem;
-      border-radius: 999px;
-      color: var(--ink-soft);
-      font-size: 0.82rem;
-      font-weight: 680;
-      border: 1px solid var(--border-soft);
-      background: var(--surface-soft);
-      transition: color 0.18s var(--ease), background-color 0.18s var(--ease);
+      gap: 6px;
+      transition: transform 150ms var(--ease), background-color 150ms var(--ease), box-shadow 150ms var(--ease);
       white-space: nowrap;
     }
 
-    .icon-btn:hover {
-      background: var(--ochre-soft);
-      color: var(--ochre-ink);
+    .mac-btn:active {
+      transform: scale(0.97);
     }
 
-    .icon-btn-sq {
-      width: 36px;
-      padding: 0;
+    .mac-btn-primary {
+      background: var(--accent);
+      color: var(--accent-fg);
+      box-shadow: 0 1px 4px rgba(0, 113, 227, 0.22);
+    }
+
+    .mac-btn-primary:hover {
+      background: var(--accent-hover);
+      box-shadow: 0 3px 10px rgba(0, 113, 227, 0.28);
+    }
+
+    .mac-btn-secondary {
+      background: var(--control-bg);
+      color: var(--text);
+      border: 0.5px solid var(--glass-outline);
+      box-shadow: var(--shadow-thumb);
+    }
+
+    .mac-btn-secondary:hover {
+      background: var(--control-hover);
+    }
+
+    .mac-btn-sm {
+      height: 29px;
+      padding: 0 13px;
+      font-size: 12px;
     }
 
     /* ----------------------------------------------------------
-       Airy, Minimal Hero
+       Hero — Clean Apple Keynote / macOS Welcome
     ---------------------------------------------------------- */
-    .hero-wrap {
-      position: relative;
-      overflow: hidden;
-    }
-
     .hero {
-      position: relative;
-      z-index: 2;
-      padding: 4.5rem 0 1.25rem;
+      padding: 64px 0 48px;
       text-align: center;
-    }
-
-    .hero-scene {
-      display: block;
-      width: 100%;
-      height: clamp(110px, 16vw, 195px);
-      margin-top: 0.75rem;
-      pointer-events: none;
-      user-select: none;
-    }
-
-    .hero-sky-accent {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      user-select: none;
-      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
     }
 
     .hero-eyebrow {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 780;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--sage);
-      margin-bottom: 1.1rem;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--accent);
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
     }
 
     .hero-title {
-      font-size: clamp(2.35rem, 4.9vw, 3.7rem);
-      font-weight: 900;
-      line-height: 1.08;
-      letter-spacing: -0.04em;
-      color: var(--ink);
-      max-width: 22ch;
-      margin: 0 auto;
-    }
-
-    .c-sky { color: var(--sky); }
-    .c-sage { color: var(--sage); }
-    .c-coral { color: var(--coral); }
-
-    .hero-copy {
-      font-size: clamp(1rem, 1.5vw, 1.1rem);
-      color: var(--ink-soft);
-      line-height: 1.68;
-      max-width: 52ch;
-      margin: 1.35rem auto 2.1rem;
-    }
-
-    .hero-ctas {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 0.7rem;
-      margin-bottom: 2rem;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      height: 44px;
-      padding: 0 1.35rem;
-      border-radius: 999px;
-      font-size: 0.9rem;
+      font-family: var(--font-display);
+      font-size: clamp(36px, 5.2vw, 54px);
       font-weight: 700;
-      transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background-color 0.2s var(--ease);
-      white-space: nowrap;
+      letter-spacing: -0.036em;
+      line-height: 1.07;
+      color: var(--text);
+      max-width: 24ch;
     }
 
-    .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-1);
+    .hero-sub {
+      font-size: clamp(14.5px, 1.8vw, 16.5px);
+      font-weight: 400;
+      color: var(--text-muted);
+      line-height: 1.5;
+      max-width: 52ch;
+      letter-spacing: -0.01em;
     }
 
-    .btn-sky { background: var(--sky); color: #ffffff; }
-    .btn-sage { background: var(--sage-soft); color: var(--sage-ink); }
-    .btn-soft { background: var(--surface-soft); color: var(--ink); border: 1px solid var(--border); }
-    .btn-coral { background: var(--coral); color: #ffffff; }
-    .btn-sm { height: 38px; padding: 0 1rem; font-size: 0.82rem; }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
 
     .hero-meta {
       display: flex;
+      flex-wrap: wrap;
       justify-content: center;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem 1rem;
-      font-size: 0.86rem;
-      color: var(--ink-muted);
-      font-weight: 600;
-    }
-
-    .hero-meta strong {
-      color: var(--ink);
-      font-weight: 800;
+      gap: 8px 14px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--text-subtle);
+      font-weight: 500;
       font-variant-numeric: tabular-nums;
     }
 
-    .meta-dot {
-      opacity: 0.4;
-      user-select: none;
+    .hero-meta strong {
+      color: var(--text);
+      font-weight: 650;
     }
 
-    /* ----------------------------------------------------------
-       Sections & Dashed Separators
-    ---------------------------------------------------------- */
-    .dash-sep {
-      border-top: 1.5px dashed var(--border);
+    /* Section Headers */
+    .section {
+      padding: 30px 0;
     }
 
-    section {
-      padding: 3.75rem 0;
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-bottom: 16px;
     }
 
-    .sec-head {
-      margin-bottom: 2rem;
-    }
-
-    .sec-tag {
-      display: inline-block;
-      font-size: 0.74rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
+    .section-eyebrow {
+      font-size: 11px;
+      font-weight: 650;
       text-transform: uppercase;
-      color: var(--sage);
-      margin-bottom: 0.35rem;
+      letter-spacing: 0.06em;
+      color: var(--text-subtle);
     }
 
-    .sec-title {
-      font-size: clamp(1.65rem, 3vw, 2.15rem);
-      font-weight: 900;
-      letter-spacing: -0.035em;
-      line-height: 1.12;
-    }
-
-    .sec-sub {
-      font-size: 0.96rem;
-      color: var(--ink-soft);
-      max-width: 52ch;
-      margin-top: 0.4rem;
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 3vw, 28px);
+      font-weight: 700;
+      letter-spacing: -0.028em;
+      color: var(--text);
+      line-height: 1.15;
     }
 
     /* ----------------------------------------------------------
-       Section 01: Flagship 1M Math LLM + Scratchpad
+       Section 01: Featured Project (macOS Window + Terminal)
     ---------------------------------------------------------- */
     .lab-grid {
       display: grid;
-      grid-template-columns: 1fr 1.05fr;
-      gap: 1.5rem;
-      align-items: center;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 16px;
+      align-items: stretch;
     }
 
-    .flag-content {
+    .flag-card {
+      padding: 24px;
       display: flex;
       flex-direction: column;
-      gap: 1.15rem;
+      justify-content: space-between;
+      gap: 16px;
+      min-width: 0;
     }
 
-    .flag-chip {
+    .flag-tag {
       display: inline-flex;
-      padding: 0.26rem 0.72rem;
-      border-radius: 999px;
-      background: var(--ochre-soft);
-      color: var(--ochre-ink);
-      font-size: 0.74rem;
-      font-weight: 780;
       width: fit-content;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 650;
     }
 
-    .flag-content h3 {
-      font-size: 1.5rem;
-      font-weight: 880;
-      letter-spacing: -0.03em;
-      line-height: 1.18;
+    .flag-card h3 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.024em;
+      line-height: 1.22;
+      color: var(--text);
     }
 
     .flag-copy {
-      font-size: 0.96rem;
-      line-height: 1.66;
-      color: var(--ink-soft);
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.56;
     }
 
     .spec-line {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-subtle);
       display: flex;
       flex-wrap: wrap;
-      gap: 0.35rem 0.85rem;
-      font-size: 0.82rem;
-      font-weight: 680;
-      color: var(--ink-muted);
-      padding-top: 0.15rem;
-    }
-
-    .spec-line span::before {
-      content: "• ";
-      color: var(--ochre);
-    }
-
-    .spec-line span:first-child::before {
-      content: "";
+      gap: 4px 8px;
     }
 
     .flag-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.6rem;
-      padding-top: 0.25rem;
+      gap: 8px;
+      padding-top: 2px;
     }
 
-    /* Scratchpad Console */
-    .pad-card {
-      background: var(--pad-bg);
-      color: var(--pad-text);
-      border-radius: 22px;
+    /* macOS Terminal Window */
+    .terminal-win {
+      min-width: 0;
+      background: var(--term-bg);
+      color: var(--term-text);
+      border-radius: var(--radius-win);
+      border: 0.5px solid rgba(255, 255, 255, 0.14);
+      box-shadow: var(--shadow-win);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: var(--shadow-1);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
     }
 
-    .pad-top {
-      background: var(--pad-bar);
-      padding: 0.78rem 1.05rem;
+    .term-titlebar {
+      background: var(--term-bar);
+      padding: 9px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.6rem;
-      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 0.5px solid rgba(255, 255, 255, 0.08);
     }
 
-    .pad-title {
-      font-size: 0.78rem;
-      font-weight: 760;
-      color: #f0c268;
-      letter-spacing: 0.02em;
+    .term-name {
+      font-size: 11.5px;
+      font-weight: 560;
+      color: var(--term-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .seg-tabs {
+    .term-tabs {
       display: inline-flex;
       background: rgba(255, 255, 255, 0.08);
-      padding: 0.18rem;
-      border-radius: 999px;
-      gap: 0.12rem;
+      padding: 2px;
+      border-radius: 7px;
+      gap: 2px;
+      flex-shrink: 0;
     }
 
-    .seg-tab {
-      font-family: var(--mono);
-      font-size: 0.71rem;
-      font-weight: 700;
-      color: var(--pad-muted);
-      padding: 0.28rem 0.62rem;
-      border-radius: 999px;
-      transition: background-color 0.18s var(--ease), color 0.18s var(--ease);
+    .term-tab {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 560;
+      color: var(--term-muted);
+      padding: 3px 8px;
+      border-radius: 5px;
+      transition: all 140ms ease;
     }
 
-    .seg-tab.active {
-      background: #94bd74;
-      color: #18260f;
+    .term-tab:hover { color: #ffffff; }
+
+    .term-tab.active {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
     }
 
-    .pad-body {
-      padding: 1.25rem 1.15rem;
-      font-family: var(--mono);
-      font-size: 0.78rem;
+    .term-body {
+      padding: 18px 16px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
       line-height: 1.78;
       white-space: pre;
       overflow-x: auto;
+      flex: 1;
       font-variant-numeric: tabular-nums;
-      min-height: 215px;
+      min-height: 196px;
     }
 
     .tok-in { color: #ffffff; font-weight: 700; }
-    .tok-pad { color: #9ec8ea; }
-    .tok-out { color: #f0c268; font-weight: 800; }
+    .tok-pad { color: #9ecaff; }
+    .tok-out { color: #6ee799; font-weight: 700; }
 
-    .pad-foot {
-      padding: 0.68rem 1.15rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    .term-foot {
+      padding: 8px 14px;
+      border-top: 0.5px solid rgba(255, 255, 255, 0.07);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.73rem;
-      color: var(--pad-muted);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--term-muted);
     }
 
     /* ----------------------------------------------------------
-       Section 02: Single-File Toolkit (Clean Ruled List)
+       Section 02: macOS Segmented Control + Spotlight Search
     ---------------------------------------------------------- */
     .toolbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.85rem;
-      margin-bottom: 1.25rem;
+      gap: 12px;
+      margin-bottom: 14px;
       flex-wrap: wrap;
     }
 
-    .chips {
-      display: flex;
+    .segmented {
+      display: inline-flex;
       flex-wrap: wrap;
-      gap: 0.4rem;
+      background: var(--glass-track);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      padding: 3px;
+      border-radius: 10px;
+      gap: 2px;
+      border: 0.5px solid var(--glass-outline);
     }
 
-    .chip {
-      height: 36px;
-      padding: 0 0.9rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 660;
-      background: var(--surface-soft);
-      color: var(--ink-soft);
-      border: 1px solid transparent;
-      transition: all 0.18s var(--ease);
+    .seg-btn {
+      padding: 5px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 540;
+      color: var(--text-muted);
+      transition: all 160ms var(--ease);
+      white-space: nowrap;
     }
 
-    .chip:hover { color: var(--ink); background: var(--ochre-soft); }
-    .chip.active { background: var(--ink); color: var(--bg); }
+    .seg-btn:hover { color: var(--text); }
 
-    .search-pill {
+    .seg-btn.active {
+      background: var(--glass-thumb);
+      color: var(--text);
+      font-weight: 640;
+      box-shadow: var(--shadow-thumb);
+    }
+
+    .spotlight-wrap {
       position: relative;
       flex: 0 1 240px;
       min-width: 190px;
     }
 
-    .search-pill svg {
+    .spotlight-wrap svg {
       position: absolute;
-      left: 0.85rem;
+      left: 10px;
       top: 50%;
       transform: translateY(-50%);
-      color: var(--ink-muted);
+      color: var(--text-subtle);
       pointer-events: none;
     }
 
-    .search-input {
+    .spotlight-input {
       width: 100%;
-      height: 38px;
-      padding: 0 0.9rem 0 2.3rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg-warm);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.85rem;
+      height: 32px;
+      padding: 0 12px 0 30px;
+      border-radius: 9px;
+      border: 0.5px solid var(--glass-outline);
+      background: var(--glass-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      color: var(--text);
+      font-size: 12.5px;
       outline: none;
-      transition: box-shadow 0.2s var(--ease), background-color 0.2s var(--ease);
+      box-shadow: inset 0 1px 2px rgba(31, 28, 26, 0.04);
+      transition: all 160ms var(--ease);
     }
 
-    .search-input::placeholder { color: var(--ink-muted); }
-    .search-input:focus { background: var(--surface); box-shadow: 0 0 0 2px var(--sky); }
+    .spotlight-input::placeholder { color: var(--text-subtle); }
 
-    .tools-list {
-      background: var(--bg-warm);
-      border: 1px solid var(--border-soft);
-      border-radius: 24px;
-      overflow: hidden;
+    .spotlight-input:focus {
+      border-color: var(--accent);
+      background: var(--glass-card-hover);
+      box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
-    .tool-row {
+    /* Individual macOS Widget / App Cards */
+    .tools-grid {
       display: grid;
-      grid-template-columns: 52px 1fr auto;
-      align-items: center;
-      gap: 1.15rem;
-      padding: 1.1rem 1.35rem;
-      transition: background-color 0.18s var(--ease);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
     }
 
-    .tool-row + .tool-row {
-      border-top: 1px dashed var(--border);
-    }
-
-    .tool-row:hover {
-      background: var(--surface);
-    }
-
-    .num-art {
-      width: 48px;
-      height: 48px;
-      flex-shrink: 0;
-      display: block;
-    }
-
-    .tool-info {
+    .tool-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
       min-width: 0;
     }
 
-    .tool-title-line {
+    .tool-card:hover {
+      transform: translateY(-2px);
+      background: var(--glass-card-hover);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .tool-card:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .tool-card:last-child:nth-child(odd) .tool-card-top {
+      flex: 1;
+    }
+
+    .tool-card-top {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tool-card-head {
       display: flex;
       align-items: center;
-      gap: 0.55rem;
-      flex-wrap: wrap;
-      margin-bottom: 0.18rem;
+      justify-content: space-between;
+      gap: 10px;
     }
 
-    .tool-title-line h3 {
-      font-size: 1.05rem;
-      font-weight: 840;
-      letter-spacing: -0.02em;
-    }
-
-    .cat-tag {
-      font-size: 0.7rem;
-      font-weight: 720;
-      padding: 0.18rem 0.58rem;
-      border-radius: 999px;
-      background: var(--surface-soft);
-      color: var(--ink-muted);
-    }
-
-    .tool-desc {
-      font-size: 0.89rem;
-      color: var(--ink-soft);
-      line-height: 1.48;
-    }
-
-    .tool-btn {
+    /* macOS Continuous Squircle Icon Badge */
+    .squircle {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--squircle-bg);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 4px 12px var(--accent-soft), inset 0 1px 0 rgba(255, 255, 255, 0.35);
       flex-shrink: 0;
     }
 
+    .cat-tag {
+      font-size: 11px;
+      font-weight: 560;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-track);
+      color: var(--text-muted);
+    }
+
+    .tool-card h3 {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 660;
+      color: var(--text);
+      letter-spacing: -0.018em;
+      margin-bottom: 3px;
+    }
+
+    .tool-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.48;
+    }
+
+    .tool-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
     .empty-state {
+      grid-column: 1 / -1;
       text-align: center;
-      padding: 2.5rem 1rem;
-      color: var(--ink-muted);
-      font-weight: 640;
-      font-size: 0.92rem;
+      padding: 32px 16px;
+      color: var(--text-subtle);
+      font-size: 13px;
     }
 
     /* ----------------------------------------------------------
-       Section 03: About & Connect
+       Section 03: About & Connect (System Settings style)
     ---------------------------------------------------------- */
     .about-grid {
       display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
-      gap: 1.25rem;
+      grid-template-columns: 1.28fr 0.72fr;
+      gap: 16px;
       align-items: stretch;
     }
 
     .about-card {
-      background: var(--sage-soft);
-      color: var(--sage-ink);
-      border-radius: 24px;
-      padding: 1.85rem;
+      padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 1.15rem;
+      gap: 14px;
     }
 
     .about-card h3 {
-      font-size: 1.32rem;
-      font-weight: 860;
-      letter-spacing: -0.025em;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 680;
+      letter-spacing: -0.02em;
     }
 
     .about-card p {
-      font-size: 0.95rem;
-      line-height: 1.66;
-      opacity: 0.92;
-      max-width: 50ch;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.58;
+      max-width: 52ch;
     }
 
     .about-values {
-      font-size: 0.8rem;
-      font-weight: 740;
-      opacity: 0.82;
+      font-size: 11.5px;
+      color: var(--text-subtle);
+      font-weight: 600;
     }
 
-    .contact-list {
+    .settings-list {
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      gap: 0.55rem;
     }
 
-    .contact-row {
+    .settings-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0.9rem 1.1rem;
-      border-radius: 16px;
-      background: var(--bg-warm);
-      border: 1px solid var(--border-soft);
-      font-size: 0.9rem;
-      font-weight: 700;
-      transition: background-color 0.18s var(--ease), color 0.18s var(--ease), transform 0.18s var(--ease);
+      gap: 10px;
+      padding: 15px 18px;
+      border-bottom: 0.5px solid var(--glass-outline);
+      font-size: 13px;
+      font-weight: 580;
+      color: var(--text);
+      transition: background-color 140ms ease;
+      flex: 1;
     }
 
-    .contact-row:hover {
-      background: var(--sky-soft);
-      color: var(--sky-ink);
-      transform: translateX(3px);
+    .settings-row:last-child {
+      border-bottom: none;
     }
 
-    .contact-left {
+    .settings-row:hover {
+      background: var(--glass-card-hover);
+      color: var(--accent);
+    }
+
+    .settings-left {
       display: inline-flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 10px;
     }
 
-    .contact-sub {
-      font-family: var(--mono);
-      font-size: 0.74rem;
-      opacity: 0.72;
-    }
-
-    /* ----------------------------------------------------------
-       Minimal Footer
-    ---------------------------------------------------------- */
-    footer {
-      padding: 1.75rem 0 2.75rem;
-      border-top: 1.5px dashed var(--border);
-      font-size: 0.84rem;
-      font-weight: 640;
-      color: var(--ink-muted);
-    }
-
-    .footer-inner {
-      display: flex;
+    .settings-chevron {
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--text-subtle);
+      font-weight: 450;
+    }
+
+    /* Footer */
+    .mac-footer {
+      margin-top: auto;
+      padding: 32px 20px 26px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-subtle);
+      display: flex;
       flex-wrap: wrap;
-    }
-
-    .footer-links {
-      display: flex;
       align-items: center;
-      gap: 1.25rem;
+      justify-content: center;
+      gap: 8px 18px;
     }
 
     .footer-link {
-      color: var(--sky);
-      font-weight: 720;
-      transition: opacity 0.15s ease;
+      color: var(--text-muted);
+      font-weight: 560;
+      transition: color 140ms ease;
     }
 
-    .footer-link:hover { opacity: 0.75; }
+    .footer-link:hover { color: var(--accent); }
 
-    /* ----------------------------------------------------------
-       Dialog & Snackbar
-    ---------------------------------------------------------- */
-    .dialog-backdrop {
+    /* macOS Sheet Modal */
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(23, 25, 22, 0.56);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(17, 16, 19, 0.42);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 1rem;
+      padding: 16px;
       z-index: 100;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s var(--ease);
+      transition: opacity 180ms var(--ease);
     }
 
-    .dialog-backdrop.open { opacity: 1; pointer-events: auto; }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
 
-    .dialog {
+    .modal-sheet {
       width: 100%;
-      max-width: 470px;
-      background: var(--surface);
-      color: var(--ink);
-      border-radius: 24px;
-      padding: 1.55rem;
-      box-shadow: var(--shadow-2);
-      transform: translateY(10px) scale(0.98);
-      transition: transform 0.2s var(--ease);
+      max-width: 460px;
+      background: var(--glass-card-hover);
+      backdrop-filter: blur(32px) saturate(180%);
+      -webkit-backdrop-filter: blur(32px) saturate(180%);
+      border-radius: 16px;
+      box-shadow: var(--shadow-sheet);
+      overflow: hidden;
+      transform: scale(0.96) translateY(6px);
+      transition: transform 180ms var(--ease);
     }
 
-    .dialog-backdrop.open .dialog { transform: translateY(0) scale(1); }
-    .dialog h3 { font-size: 1.2rem; font-weight: 860; margin-bottom: 0.65rem; }
-    .dialog-body { font-size: 0.91rem; line-height: 1.6; color: var(--ink-soft); }
+    .modal-backdrop.open .modal-sheet {
+      transform: scale(1) translateY(0);
+    }
+
+    .sheet-bar {
+      padding: 13px 16px;
+      border-bottom: 0.5px solid var(--glass-outline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 660;
+      font-size: 13.5px;
+    }
+
+    .sheet-body {
+      padding: 16px;
+      font-size: 13px;
+      line-height: 1.56;
+      color: var(--text-muted);
+    }
+
     .code-box {
-      margin: 0.85rem 0;
-      padding: 0.85rem 1rem;
-      border-radius: 14px;
-      background: var(--pad-bg);
-      color: #f0c268;
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      line-height: 1.55;
+      margin: 12px 0;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--term-bg);
+      color: #9ecaff;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.6;
       white-space: pre-wrap;
       word-break: break-word;
     }
-    .dialog-foot { display: flex; justify-content: flex-end; gap: 0.55rem; margin-top: 1.15rem; }
 
-    .snackbar {
-      position: fixed;
-      bottom: 1.5rem;
-      left: 50%;
-      transform: translateX(-50%) translateY(16px);
-      background: var(--ink);
-      color: var(--bg);
-      padding: 0.58rem 1.15rem;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      box-shadow: var(--shadow-2);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
-      z-index: 120;
+    .sheet-foot {
+      padding: 12px 16px;
+      border-top: 0.5px solid var(--glass-outline);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
     }
-    .snackbar.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* macOS Notification Banner Toast */
+    .toast-wrap {
+      position: fixed;
+      top: 48px;
+      right: 18px;
+      z-index: 120;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--glass-card-hover);
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 0.5px solid var(--glass-outline);
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-card-hover);
+      opacity: 0;
+      transform: translateX(18px);
+      transition: all 200ms var(--ease);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(0);
+    }
 
     /* Responsive */
     @media (max-width: 820px) {
@@ -882,276 +968,236 @@
       .about-grid {
         grid-template-columns: 1fr;
       }
-      .hero {
-        padding: 3.5rem 0 3rem;
-      }
-      section {
-        padding: 3rem 0;
+      .mb-status {
+        display: none;
       }
     }
 
-    @media (max-width: 600px) {
-      .nav-center { display: none; }
-      .search-pill { flex: 1 1 100%; }
-      .tool-row {
-        grid-template-columns: 44px 1fr;
-        gap: 0.75rem 0.9rem;
-        padding: 1rem;
-      }
-      .num-art { width: 42px; height: 42px; }
-      .tool-btn {
-        grid-column: 1 / -1;
-        width: 100%;
-      }
-      .footer-inner {
+    @media (max-width: 620px) {
+      .mb-item { display: none; }
+      .hero { padding: 44px 0 34px; }
+      .spotlight-wrap { flex: 1 1 100%; }
+      .tools-grid { grid-template-columns: 1fr; }
+      .tool-card:last-child:nth-child(odd) {
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
       }
+      .tool-card .mac-btn { width: 100%; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Navigation Bar -->
-  <header class="top-bar">
-    <div class="container nav">
-      <a href="#top" class="brand" aria-label="Gokul home">
-        <span class="brand-leaf" aria-hidden="true">G</span>
-        <span>Gokul</span>
-      </a>
+  <div class="page-shell">
+    <!-- Authentic macOS Menu Bar -->
+    <header class="mac-menubar">
+      <div class="mb-left">
+        <a href="#top" class="mb-brand">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9" opacity="0.16"/><path d="M12 3a9 9 0 1 0 9 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="12" r="2.6"/></svg>
+          <span>Gokul K L</span>
+        </a>
+        <a href="#projects" class="mb-item">Projects</a>
+        <a href="#toolkit" class="mb-item">Toolkit</a>
+        <a href="#about" class="mb-item">About</a>
+      </div>
 
-      <nav class="nav-center" aria-label="Primary navigation">
-        <a href="#projects" class="nav-link">Projects</a>
-        <a href="#toolkit" class="nav-link">Toolkit</a>
-        <a href="#about" class="nav-link">About</a>
-      </nav>
-
-      <div class="nav-right">
-        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle light and dark theme">
-          <svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+      <div class="mb-right">
+        <span class="mb-status">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Offline &bull; Zero-Trace
+        </span>
+        <button type="button" class="mb-icon-btn" id="themeToggle" aria-label="Toggle light and dark theme">
+          <svg id="themeIcon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
           <span id="themeLabel">Dark</span>
         </button>
-        <a href="https://github.com/g-dev-stack" target="_blank" rel="noopener" class="icon-btn icon-btn-sq" aria-label="Visit Gokul's GitHub profile" title="GitHub @g-dev-stack">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+        <a href="https://github.com/g-dev-stack" target="_blank" rel="noopener" class="mb-icon-btn" aria-label="GitHub @g-dev-stack" title="GitHub @g-dev-stack">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
         </a>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <div id="top" class="hero-wrap">
-    <!-- Subtle floating sun & clouds matching the numeral SVG style -->
-    <svg class="hero-sky-accent" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
-      <!-- Warm gouache sun -->
-      <circle cx="945" cy="112" r="64" fill="var(--sun-halo)" />
-      <circle cx="945" cy="112" r="36" fill="var(--sun-fill)" opacity="0.92" />
+    <main id="top" class="container">
+      <!-- Hero -->
+      <section class="hero" aria-label="Introduction">
+        <span class="hero-eyebrow">Open Source &middot; Offline-First</span>
+        <h1 class="hero-title">Tiny AI models &amp;<br />handcrafted offline tools.</h1>
+        <p class="hero-sub">
+          I train compact math models from scratch for pure arithmetic reasoning—and build single-file HTML utilities that replace bloated, ad-heavy websites.
+        </p>
 
-      <!-- Soft rounded clouds -->
-      <g fill="var(--cloud-fill)" opacity="0.88">
-        <path d="M148 138 a22 22 0 0 1 36 -12 a28 28 0 0 1 52 5 a20 20 0 0 1 10 35 h-98 a16 16 0 0 1 0 -28 z" />
-        <path d="M832 162 a18 18 0 0 1 30 -10 a24 24 0 0 1 44 5 a16 16 0 0 1 8 29 h-82 a13 13 0 0 1 0 -24 z" />
-        <path d="M302 72 a14 14 0 0 1 24 -8 a18 18 0 0 1 32 4 a12 12 0 0 1 6 22 h-62 a10 10 0 0 1 0 -18 z" opacity="0.72" />
-      </g>
-
-      <!-- Tiny gouache accent dots -->
-      <circle cx="248" cy="196" r="5" fill="var(--sky-dot)" opacity="0.4" />
-      <circle cx="918" cy="212" r="4" fill="var(--sage)" opacity="0.35" />
-      <circle cx="1062" cy="166" r="6" fill="var(--sun-fill)" opacity="0.55" />
-    </svg>
-
-    <section class="hero container" aria-label="Introduction">
-      <span class="hero-eyebrow">Open Source &middot; Offline-First</span>
-      <h1 class="hero-title">
-        <span class="c-sky">Tiny AI</span> models &amp;<br />
-        <span class="c-coral">handcrafted</span> <span class="c-sage">offline</span> tools.
-      </h1>
-      <p class="hero-copy">
-        I train compact math models from scratch for pure arithmetic reasoning—and build single-file HTML utilities that replace bloated, ad-heavy websites.
-      </p>
-
-      <div class="hero-ctas">
-        <a href="#projects" class="btn btn-sky">Explore Projects &rarr;</a>
-        <a href="#toolkit" class="btn btn-sage">Browse 7 Tools</a>
-      </div>
-
-      <div class="hero-meta" aria-label="Quick numbers">
-        <span><strong>1M</strong> math LLM params</span>
-        <span class="meta-dot" aria-hidden="true">&middot;</span>
-        <span><strong>7</strong> single-file tools</span>
-        <span class="meta-dot" aria-hidden="true">&middot;</span>
-        <span><strong>0</strong> ads or trackers</span>
-      </div>
-    </section>
-
-    <!-- Layered wavy gouache plain fields leading into Chapter 01 -->
-    <svg class="hero-scene" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 112 Q210 58 460 106 T960 94 T1440 108 V200 H0 Z" fill="var(--hill-far)" />
-      <path d="M0 132 Q260 88 560 132 T1120 112 T1440 130 V200 H0 Z" fill="var(--hill-mid)" />
-      <path d="M0 156 Q220 120 480 152 T980 136 T1440 158 V200 H0 Z" fill="var(--hill-near)" opacity="0.88" />
-      <path d="M0 176 Q320 148 680 176 T1440 166 V200 H0 Z" fill="var(--hill-front)" opacity="0.58" />
-      <!-- Subtle field highlight ribbon -->
-      <path d="M0 182 Q280 162 620 184 T1440 176 V200 H0 Z" fill="#ffffff" opacity="0.16" />
-      <!-- Subtle gouache field dots -->
-      <circle cx="195" cy="146" r="3.5" fill="#ffffff" opacity="0.5" />
-      <circle cx="212" cy="152" r="2.2" fill="var(--sun-fill)" opacity="0.8" />
-      <circle cx="1215" cy="138" r="3.5" fill="#ffffff" opacity="0.48" />
-      <circle cx="1234" cy="144" r="2.2" fill="var(--coral)" opacity="0.55" />
-    </svg>
-  </div>
-
-  <main class="container">
-
-    <div class="dash-sep"></div>
-
-    <!-- Section 01: Featured Research Project -->
-    <section id="projects" aria-labelledby="projects-heading">
-      <div class="sec-head">
-        <span class="sec-tag">Chapter 01</span>
-        <h2 class="sec-title" id="projects-heading">Featured <span class="c-sky">Project</span></h2>
-        <p class="sec-sub">Small, focused engineering built from the ground up.</p>
-      </div>
-
-      <div class="lab-grid">
-        <div class="flag-content">
-          <span class="flag-chip">Flagship Research</span>
-          <h3>1M-Parameter Arithmetic Math LLM</h3>
-          <p class="flag-copy">
-            A tiny transformer trained strictly on math and logic—<strong>no English vocabulary</strong>, just pure arithmetic equations. It solves multi-digit problems by writing out its own scratchpad first.
-          </p>
-
-          <div class="spec-line" aria-label="Supported operations">
-            <span>&le;10-digit + / &minus;</span>
-            <span>&le;5&times;5 multiply</span>
-            <span>10-digit &divide; 3-digit</span>
-            <span>Self scratchpad</span>
-          </div>
-
-          <div class="flag-actions">
-            <button type="button" class="btn btn-coral btn-sm" id="mathRepoBtn">View Repository</button>
-            <button type="button" class="btn btn-soft btn-sm" id="mathSpecBtn">Model Breakdown</button>
-          </div>
+        <div class="hero-actions">
+          <a href="#projects" class="mac-btn mac-btn-primary">Explore Projects &rarr;</a>
+          <a href="#toolkit" class="mac-btn mac-btn-secondary">Browse 7 Tools</a>
         </div>
 
-        <!-- Interactive Scratchpad Console -->
-        <div class="pad-card" aria-label="Interactive scratchpad preview">
-          <div class="pad-top">
-            <span class="pad-title">Scratchpad Preview</span>
-            <div class="seg-tabs" role="tablist" aria-label="Operation examples">
-              <button type="button" class="seg-tab active" role="tab" aria-selected="true" data-op="add">10d +</button>
-              <button type="button" class="seg-tab" role="tab" aria-selected="false" data-op="mul">5&times;5 &times;</button>
-              <button type="button" class="seg-tab" role="tab" aria-selected="false" data-op="div">10&divide;3 &divide;</button>
+        <div class="hero-meta" aria-label="Quick stats">
+          <span><strong>1M</strong> math LLM params</span>
+          <span>&bull;</span>
+          <span><strong>7</strong> single-file tools</span>
+          <span>&bull;</span>
+          <span><strong>0</strong> ads or trackers</span>
+        </div>
+      </section>
+
+      <!-- Section 01: Featured Project -->
+      <section id="projects" class="section" aria-labelledby="projects-heading">
+        <div class="section-head">
+          <span class="section-eyebrow">Research &amp; Career</span>
+          <h2 class="section-title" id="projects-heading">Featured Project</h2>
+        </div>
+
+        <div class="lab-grid">
+          <article class="mac-card flag-card">
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <span class="flag-tag">Flagship Research</span>
+              <h3>1M-Parameter Arithmetic Math LLM</h3>
+              <p class="flag-copy">
+                A tiny transformer trained strictly on math and logic—<strong>no English vocabulary</strong>, just pure arithmetic equations. It solves multi-digit problems by writing out its own scratchpad first.
+              </p>
+            </div>
+
+            <div class="spec-line" aria-label="Supported operations">
+              <span>&le;10-digit + / &minus;</span>
+              <span>&bull;</span>
+              <span>&le;5&times;5 multiply</span>
+              <span>&bull;</span>
+              <span>10-digit &divide; 3-digit</span>
+              <span>&bull;</span>
+              <span>Self scratchpad</span>
+            </div>
+
+            <div class="flag-actions">
+              <button type="button" class="mac-btn mac-btn-primary mac-btn-sm" id="mathRepoBtn">View Repository</button>
+              <button type="button" class="mac-btn mac-btn-secondary mac-btn-sm" id="mathSpecBtn">Model Breakdown</button>
+            </div>
+          </article>
+
+          <div class="terminal-win" aria-label="Interactive scratchpad preview">
+            <div class="term-titlebar">
+              <div class="traffic-lights" aria-hidden="true">
+                <span class="tl-dot tl-red"></span>
+                <span class="tl-dot tl-yellow"></span>
+                <span class="tl-dot tl-green"></span>
+              </div>
+              <span class="term-name">scratchpad — zsh</span>
+              <div class="term-tabs" role="tablist" aria-label="Operation examples">
+                <button type="button" class="term-tab active" role="tab" aria-selected="true" data-op="add">10d +</button>
+                <button type="button" class="term-tab" role="tab" aria-selected="false" data-op="mul">5&times;5 &times;</button>
+                <button type="button" class="term-tab" role="tab" aria-selected="false" data-op="div">10&divide;3 &divide;</button>
+              </div>
+            </div>
+            <div class="term-body" id="scratchpadOut"></div>
+            <div class="term-foot">
+              <span>Illustrative trace</span>
+              <span id="scratchpadLabel">10-digit addition</span>
             </div>
           </div>
-          <div class="pad-body" id="scratchpadOut"></div>
-          <div class="pad-foot">
-            <span>Illustrative scratchpad trace</span>
-            <span id="scratchpadLabel">10-digit addition</span>
+        </div>
+      </section>
+
+      <!-- Section 02: Single-File Toolkit -->
+      <section id="toolkit" class="section" aria-labelledby="toolkit-heading">
+        <div class="section-head">
+          <span class="section-eyebrow">Offline Utilities</span>
+          <h2 class="section-title" id="toolkit-heading">Single-File Toolkit</h2>
+        </div>
+
+        <div class="toolbar">
+          <div class="segmented" id="filterRow" role="group" aria-label="Filter tools by category">
+            <button type="button" class="seg-btn active" data-cat="All">All</button>
+            <button type="button" class="seg-btn" data-cat="Files & PDF">Files &amp; PDF</button>
+            <button type="button" class="seg-btn" data-cat="Security">Security</button>
+            <button type="button" class="seg-btn" data-cat="Productivity">Productivity</button>
+          </div>
+
+          <label class="spotlight-wrap" aria-label="Search tools">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="toolSearch" class="spotlight-input" placeholder="Search tools" autocomplete="off" />
+          </label>
+        </div>
+
+        <div class="tools-grid" id="toolsList"></div>
+      </section>
+
+      <!-- Section 03: About & Connect -->
+      <section id="about" class="section" aria-labelledby="about-heading">
+        <div class="section-head">
+          <span class="section-eyebrow">Philosophy</span>
+          <h2 class="section-title" id="about-heading">About &amp; Connect</h2>
+        </div>
+
+        <div class="about-grid">
+          <article class="mac-card about-card">
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <h3>Why single-file &amp; offline?</h3>
+              <p>
+                Everyday tools shouldn't demand a login, dump ads on your screen, or upload private files to a stranger's server. Each utility ships as one standalone HTML file in volatile RAM—while my research explores how far small, focused AI models can go.
+              </p>
+            </div>
+            <div class="about-values">No Accounts &bull; Zero Uploads &bull; Free Forever &bull; Open Source</div>
+          </article>
+
+          <div class="mac-card settings-list" aria-label="Contact links">
+            <a href="https://github.com/g-dev-stack" target="_blank" rel="noopener" class="settings-row">
+              <span class="settings-left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                <span>GitHub</span>
+              </span>
+              <span class="settings-chevron">@g-dev-stack &rsaquo;</span>
+            </a>
+
+            <button type="button" class="settings-row" data-contact="linkedin">
+              <span class="settings-left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                <span>LinkedIn</span>
+              </span>
+              <span class="settings-chevron">Profile &rsaquo;</span>
+            </button>
+
+            <button type="button" class="settings-row" data-contact="email">
+              <span class="settings-left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <span>Email</span>
+              </span>
+              <span class="settings-chevron">Direct &rsaquo;</span>
+            </button>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
-    <div class="dash-sep"></div>
+    <footer class="mac-footer">
+      <span>&copy; 2026 Gokul K L. All rights reserved.</span>
+      <a href="https://github.com/g-dev-stack/g-dev-stack.github.io" target="_blank" rel="noopener" class="footer-link">Page Repository &nearr;</a>
+      <a href="#top" class="footer-link">Back to top &uarr;</a>
+    </footer>
+  </div>
 
-    <!-- Section 02: 7 Single-File Tools (Clean Ruled List) -->
-    <section id="toolkit" aria-labelledby="toolkit-heading">
-      <div class="sec-head">
-        <span class="sec-tag" style="color:var(--coral);">Chapter 02</span>
-        <h2 class="sec-title" id="toolkit-heading">Single-File <span class="c-coral">Toolkit</span></h2>
-        <p class="sec-sub">7 lightweight, privacy-first HTML tools that run completely locally.</p>
-      </div>
-
-      <div class="toolbar">
-        <div class="chips" id="filterRow" role="group" aria-label="Filter tools by category">
-          <button type="button" class="chip active" data-cat="All">All</button>
-          <button type="button" class="chip" data-cat="Files & PDF">Files &amp; PDF</button>
-          <button type="button" class="chip" data-cat="Security">Security</button>
-          <button type="button" class="chip" data-cat="Productivity">Productivity</button>
+  <!-- macOS Sheet Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet">
+      <div class="sheet-bar">
+        <div class="traffic-lights" aria-hidden="true">
+          <span class="tl-dot tl-red"></span>
+          <span class="tl-dot tl-yellow"></span>
+          <span class="tl-dot tl-green"></span>
         </div>
-
-        <label class="search-pill" aria-label="Search tools">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input type="search" id="toolSearch" class="search-input" placeholder="Search tools..." autocomplete="off" />
-        </label>
+        <span id="modalTitle">Details</span>
+        <button type="button" class="mb-icon-btn" id="modalCloseBtn" aria-label="Close">&times;</button>
       </div>
-
-      <div class="tools-list" id="toolsList"></div>
-    </section>
-
-    <div class="dash-sep"></div>
-
-    <!-- Section 03: About & Connect -->
-    <section id="about" aria-labelledby="about-heading">
-      <div class="sec-head">
-        <span class="sec-tag" style="color:var(--teal);">Chapter 03</span>
-        <h2 class="sec-title" id="about-heading">About &amp; <span class="c-sage">Connect</span></h2>
-      </div>
-
-      <div class="about-grid">
-        <article class="about-card">
-          <div>
-            <h3>Why single-file &amp; offline?</h3>
-            <p style="margin-top:0.55rem;">
-              Everyday tools shouldn't demand a login, dump ads on your screen, or upload private files to a stranger's server. Each utility ships as one standalone HTML file—while my research explores how far small, focused AI models can go.
-            </p>
-          </div>
-          <div class="about-values">No Accounts &middot; Zero Uploads &middot; Free Forever &middot; Open Source</div>
-        </article>
-
-        <div class="contact-list" aria-label="Contact links">
-          <a href="https://github.com/g-dev-stack" target="_blank" rel="noopener" class="contact-row">
-            <span class="contact-left">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-              <span>GitHub</span>
-            </span>
-            <span class="contact-sub">@g-dev-stack</span>
-          </a>
-
-          <button type="button" class="contact-row" data-contact="linkedin">
-            <span class="contact-left">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
-              <span>LinkedIn</span>
-            </span>
-            <span class="contact-sub">Profile</span>
-          </button>
-
-          <button type="button" class="contact-row" data-contact="email">
-            <span class="contact-left">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-              <span>Email</span>
-            </span>
-            <span class="contact-sub">Direct</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <div class="container footer-inner">
-      <span>&copy; 2026 Gokul</span>
-      <div class="footer-links">
-        <a href="https://github.com/g-dev-stack/g-dev-stack.github.io" target="_blank" rel="noopener" class="footer-link">Page Repository &nearr;</a>
-        <a href="#top" class="footer-link">Back to top &uarr;</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Dialog Modal -->
-  <div class="dialog-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="dialog">
-      <h3 id="modalTitle">Details</h3>
-      <div class="dialog-body" id="modalBody"></div>
-      <div class="dialog-foot" id="modalFoot"></div>
+      <div class="sheet-body" id="modalBody"></div>
+      <div class="sheet-foot" id="modalFoot"></div>
     </div>
   </div>
 
-  <!-- Snackbar -->
-  <div class="snackbar" id="snackbar" role="status" aria-live="polite"></div>
+  <!-- macOS Notification Toast -->
+  <div class="toast-wrap">
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
 
   <script>
     const SITE_CONFIG = {
-      name: "Gokul",
+      name: "Gokul K L",
       githubUsername: "g-dev-stack",
       githubUrl: "https://github.com/g-dev-stack",
       linkedinUrl: "https://linkedin.com/in/yourusername",
@@ -1197,109 +1243,73 @@
       }
     };
 
-    /* Chunky illustrated SVG numeral masked with warm gouache scenes */
-    function numeralSvg(num, palette) {
-      const id = `clipNum${num}`;
-      return `
-        <svg class="num-art" viewBox="0 0 80 80" role="img" aria-label="Tool ${num}">
-          <defs>
-            <clipPath id="${id}">
-              <text x="40" y="69" text-anchor="middle" font-family="ui-rounded, 'Google Sans', Inter, system-ui, sans-serif" font-weight="900" font-size="82">${num}</text>
-            </clipPath>
-          </defs>
-          <g clip-path="url(#${id})">
-            <rect width="80" height="80" fill="${palette.bg}" />
-            <circle cx="${palette.cx}" cy="${palette.cy}" r="${palette.r}" fill="${palette.shape1}" />
-            <path d="${palette.shape2}" fill="#638b46" opacity="0.55" />
-            <path d="${palette.shape3}" fill="#ffffff" opacity="0.28" />
-            <circle cx="24" cy="24" r="5" fill="#ffffff" opacity="0.55" />
-            <circle cx="58" cy="22" r="3.5" fill="#ffffff" opacity="0.45" />
-          </g>
-        </svg>
-      `;
-    }
-
     const TOOLS = [
       {
-        num: 1,
+        num: "01",
         name: "Image Resizer",
         category: "Files & PDF",
         repoUrl: "https://github.com/g-dev-stack/A-Basic-Image-Resizer",
-        desc: "Resize, crop, and compress images in your browser with zero uploads or watermarks.",
-        palette: { bg: "#8ec1e6", shape1: "#f1cf77", shape2: "M0 52 Q22 42 40 52 T80 50 V80 H0Z", shape3: "M0 64 Q30 56 80 68 V80 H0Z", cx: 56, cy: 20, r: 14 },
-        btnBg: "var(--sky-soft)", btnColor: "var(--sky-ink)"
+        desc: "Resize, crop, and compress images in your browser with zero uploads or watermarks."
       },
       {
-        num: 2,
+        num: "02",
         name: "PDF Editor",
         category: "Files & PDF",
         repoUrl: "https://github.com/g-dev-stack/A-Basic-PDF-Editor",
-        desc: "Merge, split, reorder, and annotate PDF documents locally with complete privacy.",
-        palette: { bg: "#a7c986", shape1: "#d2735c", shape2: "M0 48 Q25 60 50 44 T80 48 V80 H0Z", shape3: "M0 66 Q40 55 80 64 V80 H0Z", cx: 22, cy: 52, r: 22 },
-        btnBg: "var(--sage-soft)", btnColor: "var(--sage-ink)"
+        desc: "Merge, split, reorder, and annotate PDF documents locally with complete privacy."
       },
       {
-        num: 3,
+        num: "03",
         name: "QR Generator",
         category: "Productivity",
         repoUrl: "https://github.com/g-dev-stack/A-Basic-QR-Generator",
-        desc: "Generate crisp, downloadable QR codes instantly—no sign-ups, ads, or expiring links.",
-        palette: { bg: "#f1cf77", shape1: "#5b97c7", shape2: "M0 44 Q20 34 45 48 T80 42 V80 H0Z", shape3: "M0 62 Q28 70 80 58 V80 H0Z", cx: 24, cy: 24, r: 16 },
-        btnBg: "var(--ochre-soft)", btnColor: "var(--ochre-ink)"
+        desc: "Generate crisp, downloadable QR codes & 1D barcodes instantly—no sign-ups or ads."
       },
       {
-        num: 4,
+        num: "04",
         name: "Resume Builder",
         category: "Productivity",
         repoUrl: "https://github.com/g-dev-stack/A-Basic-Resume-Builder",
-        desc: "Build clean, ATS-friendly resumes privately and export to PDF with zero paywall.",
-        palette: { bg: "#e8b49e", shape1: "#638b46", shape2: "M0 50 Q25 38 50 54 T80 46 V80 H0Z", shape3: "M0 66 Q38 58 80 66 V80 H0Z", cx: 56, cy: 36, r: 18 },
-        btnBg: "var(--coral-soft)", btnColor: "var(--coral-ink)"
+        desc: "Build clean, ATS-friendly resumes privately and export to PDF with zero paywall."
       },
       {
-        num: 5,
+        num: "05",
         name: "File Encryptor",
         category: "Security",
         repoUrl: "https://github.com/g-dev-stack/A-Basic-File-Encryptor",
-        desc: "Encrypt and decrypt files locally in your browser with full privacy and zero uploads.",
-        palette: { bg: "#79beb7", shape1: "#d1962b", shape2: "M0 54 Q26 42 54 54 T80 48 V80 H0Z", shape3: "M0 66 Q30 56 80 68 V80 H0Z", cx: 40, cy: 24, r: 15 },
-        btnBg: "var(--teal-soft)", btnColor: "var(--teal-ink)"
+        desc: "Encrypt and decrypt files locally in your browser with full privacy and zero uploads."
       },
       {
-        num: 6,
+        num: "06",
         name: "Password Generator",
         category: "Security",
         repoUrl: "https://github.com/g-dev-stack/A-Basic-Password-Generator",
-        desc: "Create strong, customizable random passwords offline—never sent over any network.",
-        palette: { bg: "#c9a87d", shape1: "#4a8ac0", shape2: "M0 46 Q24 58 48 44 T80 50 V80 H0Z", shape3: "M0 64 Q40 54 80 66 V80 H0Z", cx: 58, cy: 22, r: 17 },
-        btnBg: "var(--sand-soft)", btnColor: "var(--sand-ink)"
+        desc: "Create strong, customizable random passwords offline—never sent over any network."
       },
       {
-        num: 7,
+        num: "07",
         name: "Text and Diff Tool",
         category: "Productivity",
         repoUrl: "https://github.com/g-dev-stack/A-Basic-Text-and-Diff-Tool",
-        desc: "Compare two blocks of text or code side by side offline to spot every change.",
-        palette: { bg: "#89b79f", shape1: "#cd5f4a", shape2: "M0 52 Q24 40 48 52 T80 46 V80 H0Z", shape3: "M0 64 Q36 72 80 60 V80 H0Z", cx: 28, cy: 30, r: 16 },
-        btnBg: "var(--sage-soft)", btnColor: "var(--sage-ink)"
+        desc: "Compare two blocks of text or code side by side offline to spot every change."
       }
     ];
 
     let activeCat = "All";
     let searchTerm = "";
-    let snackTimer = null;
+    let toastTimer = null;
 
-    function snack(msg) {
-      const el = document.getElementById("snackbar");
+    function showToast(msg) {
+      const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
-      clearTimeout(snackTimer);
-      snackTimer = setTimeout(() => el.classList.remove("show"), 2200);
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2300);
     }
 
     function copyText(txt) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(() => snack("Copied to clipboard")).catch(() => fallbackCopy(txt));
+        navigator.clipboard.writeText(txt).then(() => showToast("Copied to clipboard")).catch(() => fallbackCopy(txt));
       } else {
         fallbackCopy(txt);
       }
@@ -1314,28 +1324,28 @@
       ta.select();
       try {
         document.execCommand("copy");
-        snack("Copied to clipboard");
+        showToast("Copied to clipboard");
       } catch (e) {
-        snack("Select and copy manually");
+        showToast("Select and copy manually");
       }
       document.body.removeChild(ta);
     }
 
     /* Theme Toggle */
-    const sunSvg = `<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>`;
-    const moonSvg = `<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>`;
+    const sunSvg = `<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>`;
+    const moonSvg = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`;
 
     function setTheme(theme) {
       document.documentElement.setAttribute("data-theme", theme);
       document.getElementById("themeIcon").innerHTML = theme === "light" ? moonSvg : sunSvg;
       document.getElementById("themeLabel").textContent = theme === "light" ? "Dark" : "Light";
-      try { localStorage.setItem("fg-theme", theme); } catch (e) {}
+      try { localStorage.setItem("mac-portfolio-theme", theme); } catch (e) {}
     }
 
     (function () {
       let t = "light";
       try {
-        const s = localStorage.getItem("fg-theme");
+        const s = localStorage.getItem("mac-portfolio-theme");
         if (s === "dark" || s === "light") t = s;
       } catch (e) {}
       setTheme(t);
@@ -1346,7 +1356,7 @@
       setTheme(cur === "light" ? "dark" : "light");
     });
 
-    /* Modal Dialog */
+    /* Modal Sheet */
     const backdrop = document.getElementById("modalBackdrop");
     function openModal(title, html, buttons) {
       document.getElementById("modalTitle").textContent = title;
@@ -1356,7 +1366,7 @@
       (buttons || []).forEach((b) => {
         const el = document.createElement("button");
         el.type = "button";
-        el.className = `btn btn-sm ${b.cls || "btn-soft"}`;
+        el.className = `mac-btn mac-btn-sm ${b.cls || "mac-btn-secondary"}`;
         el.textContent = b.label;
         el.addEventListener("click", b.onClick);
         foot.appendChild(el);
@@ -1365,10 +1375,11 @@
     }
 
     function closeModal() { backdrop.classList.remove("open"); }
+    document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
     backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeModal(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
 
-    /* Scratchpad Tabs */
+    /* Terminal Tabs */
     function renderPad(op) {
       const data = SCRATCHPAD[op];
       document.getElementById("scratchpadLabel").textContent = data.label;
@@ -1378,9 +1389,9 @@
     }
     renderPad("add");
 
-    document.querySelectorAll(".seg-tab").forEach((tab) => {
+    document.querySelectorAll(".term-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
-        document.querySelectorAll(".seg-tab").forEach((t) => {
+        document.querySelectorAll(".term-tab").forEach((t) => {
           t.classList.remove("active");
           t.setAttribute("aria-selected", "false");
         });
@@ -1399,8 +1410,8 @@
           "Math LLM Repository",
           `<p>Update <code>mathLlmRepoUrl</code> inside <strong>SITE_CONFIG</strong> with your actual repo URL, then set <code>LIVE_MODE: true</code>.</p><div class="code-box">${SITE_CONFIG.mathLlmRepoUrl}</div>`,
           [
-            { label: "Copy URL", cls: "btn-sky", onClick: () => copyText(SITE_CONFIG.mathLlmRepoUrl) },
-            { label: "Close", cls: "btn-soft", onClick: closeModal }
+            { label: "Copy URL", cls: "mac-btn-primary", onClick: () => copyText(SITE_CONFIG.mathLlmRepoUrl) },
+            { label: "Close", cls: "mac-btn-secondary", onClick: closeModal }
           ]
         );
       }
@@ -1416,12 +1427,12 @@ Reasoning  : Self-generated scratchpad
 Add / Sub  : Up to 10-digit operands
 Multiply   : Up to 5x5-digit operands
 Divide     : Up to 10-digit dividend / 3-digit divisor</div>
-         <p style="font-size:0.84rem;">Quantized to a few megabytes, a model this compact can even run live inside the browser via ONNX / WebAssembly on GitHub Pages.</p>`,
-        [{ label: "Done", cls: "btn-sky", onClick: closeModal }]
+         <p style="font-size:12px;">Quantized to a few megabytes, a model this compact can even run live inside the browser via ONNX / WebAssembly on GitHub Pages.</p>`,
+        [{ label: "Done", cls: "mac-btn-primary", onClick: closeModal }]
       );
     });
 
-    /* Tools List */
+    /* Tools Cards */
     function renderTools() {
       const listEl = document.getElementById("toolsList");
       const q = searchTerm.trim().toLowerCase();
@@ -1433,32 +1444,36 @@ Divide     : Up to 10-digit dividend / 3-digit divisor</div>
 
       listEl.innerHTML = "";
       if (!list.length) {
-        listEl.innerHTML = `<div class="empty-state">No tools match your search. Try another filter.</div>`;
+        listEl.innerHTML = `<div class="mac-card empty-state">No tools match your search. Try another filter.</div>`;
         return;
       }
 
       list.forEach((t) => {
-        const row = document.createElement("article");
-        row.className = "tool-row";
-        row.innerHTML = `
-          ${numeralSvg(t.num, t.palette)}
-          <div class="tool-info">
-            <div class="tool-title-line">
-              <h3>${t.name}</h3>
+        const card = document.createElement("article");
+        card.className = "mac-card tool-card";
+        card.innerHTML = `
+          <div class="tool-card-top">
+            <div class="tool-card-head">
+              <span class="squircle" aria-label="Tool ${t.num}">${t.num}</span>
               <span class="cat-tag">${t.category}</span>
             </div>
-            <p class="tool-desc">${t.desc}</p>
+            <div>
+              <h3>${t.name}</h3>
+              <p class="tool-desc">${t.desc}</p>
+            </div>
           </div>
-          <a href="${t.repoUrl}" target="_blank" rel="noopener" class="btn btn-sm tool-btn" style="background:${t.btnBg};color:${t.btnColor};">Repo &rarr;</a>
+          <div class="tool-card-foot">
+            <a href="${t.repoUrl}" target="_blank" rel="noopener" class="mac-btn mac-btn-secondary mac-btn-sm">View Repo &rarr;</a>
+          </div>
         `;
-        listEl.appendChild(row);
+        listEl.appendChild(card);
       });
     }
 
     document.getElementById("filterRow").addEventListener("click", (e) => {
-      const btn = e.target.closest(".chip");
+      const btn = e.target.closest(".seg-btn");
       if (!btn) return;
-      document.querySelectorAll(".chip").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       activeCat = btn.dataset.cat;
       renderTools();
@@ -1485,8 +1500,8 @@ Divide     : Up to 10-digit dividend / 3-digit divisor</div>
             item.title,
             `<p>Update your ${item.title} value inside <strong>SITE_CONFIG</strong> before publishing:</p><div class="code-box">${item.val}</div>`,
             [
-              { label: "Copy", cls: "btn-sky", onClick: () => copyText(item.val) },
-              { label: "Close", cls: "btn-soft", onClick: closeModal }
+              { label: "Copy", cls: "mac-btn-primary", onClick: () => copyText(item.val) },
+              { label: "Close", cls: "mac-btn-secondary", onClick: closeModal }
             ]
           );
         }
