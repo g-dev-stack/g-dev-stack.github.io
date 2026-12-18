@@ -8,8 +8,8 @@
   <style>
     /* ==========================================================
        Illustrated Field-Guide + Modern Rounded Aesthetic
-       Warm gouache palette · Chunky illustrated numerals 1–7
-       100% self-contained & offline-ready (inlined assets)
+       Minimal, airy layout · Warm gouache palette · Numerals 1–7
+       100% self-contained & offline-ready
     ========================================================== */
     :root {
       --bg: #ffffff;
@@ -52,9 +52,17 @@
       --pad-text: #f7f3ea;
       --pad-muted: #beb6a6;
 
-      --nav-bg: rgba(255, 255, 255, 0.88);
-      --shadow-1: 0 2px 10px rgba(38, 35, 31, 0.05);
-      --shadow-2: 0 12px 28px rgba(38, 35, 31, 0.10);
+      --nav-bg: rgba(255, 255, 255, 0.9);
+      --hill-far: #dcecf7;
+      --hill-mid: #cfe1bc;
+      --hill-near: #a7c986;
+      --hill-front: #8fb86d;
+      --sun-fill: #f1cf77;
+      --sun-halo: rgba(241, 207, 119, 0.24);
+      --cloud-fill: #e9f2f8;
+      --sky-dot: #8ec1e6;
+      --shadow-1: 0 2px 12px rgba(38, 35, 31, 0.04);
+      --shadow-2: 0 10px 26px rgba(38, 35, 31, 0.09);
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
       --sans: "Google Sans", "Nunito", ui-rounded, Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -101,9 +109,17 @@
       --pad-text: #f3efe6;
       --pad-muted: #a6a092;
 
-      --nav-bg: rgba(23, 25, 22, 0.88);
-      --shadow-1: 0 2px 10px rgba(0, 0, 0, 0.28);
-      --shadow-2: 0 12px 28px rgba(0, 0, 0, 0.42);
+      --nav-bg: rgba(23, 25, 22, 0.9);
+      --hill-far: #1e282e;
+      --hill-mid: #24311e;
+      --hill-near: #2e3f24;
+      --hill-front: #3b502d;
+      --sun-fill: #d4a64a;
+      --sun-halo: rgba(212, 166, 74, 0.14);
+      --cloud-fill: #242a2d;
+      --sky-dot: #5b87a8;
+      --shadow-1: 0 2px 12px rgba(0, 0, 0, 0.25);
+      --shadow-2: 0 10px 26px rgba(0, 0, 0, 0.38);
     }
 
     *, *::before, *::after {
@@ -122,7 +138,7 @@
       font-family: var(--sans);
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.56;
+      line-height: 1.6;
       min-height: 100vh;
       overflow-x: hidden;
       transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
@@ -134,13 +150,13 @@
 
     .container {
       width: 100%;
-      max-width: 1120px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 0 1.25rem;
+      padding: 0 1.5rem;
     }
 
     /* ----------------------------------------------------------
-       Top Navigation Bar
+       Minimal Navigation Bar
     ---------------------------------------------------------- */
     .top-bar {
       position: sticky;
@@ -153,7 +169,7 @@
     }
 
     .nav {
-      height: 68px;
+      height: 64px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -163,370 +179,319 @@
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 0.65rem;
-      font-size: 1.22rem;
+      gap: 0.6rem;
+      font-size: 1.12rem;
       font-weight: 850;
       letter-spacing: -0.03em;
       white-space: nowrap;
     }
 
     .brand-leaf {
-      width: 34px;
-      height: 34px;
-      border-radius: 12px 18px 12px 18px;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px 15px 10px 15px;
       background: var(--sage);
       color: #ffffff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1rem;
+      font-size: 0.92rem;
       font-weight: 850;
-      box-shadow: 0 3px 10px rgba(99, 139, 70, 0.25);
     }
 
     .nav-center {
       display: flex;
       align-items: center;
-      gap: 0.25rem;
-      background: var(--surface-soft);
-      padding: 0.28rem;
-      border-radius: 999px;
-      border: 1px solid var(--border-soft);
+      gap: 0.35rem;
     }
 
-    .nav-pill {
-      font-size: 0.86rem;
-      font-weight: 680;
+    .nav-link {
+      font-size: 0.88rem;
+      font-weight: 660;
       color: var(--ink-soft);
-      padding: 0.42rem 0.95rem;
+      padding: 0.4rem 0.8rem;
       border-radius: 999px;
       transition: background-color 0.18s var(--ease), color 0.18s var(--ease);
     }
 
-    .nav-pill:hover {
-      background: var(--sky-soft);
-      color: var(--sky-ink);
+    .nav-link:hover {
+      background: var(--surface-soft);
+      color: var(--ink);
     }
 
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.4rem;
     }
 
-    .pill-btn {
+    .icon-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.42rem;
-      height: 40px;
-      padding: 0 0.95rem;
+      gap: 0.38rem;
+      height: 36px;
+      padding: 0 0.8rem;
       border-radius: 999px;
+      color: var(--ink-soft);
+      font-size: 0.82rem;
+      font-weight: 680;
+      border: 1px solid var(--border-soft);
       background: var(--surface-soft);
-      color: var(--ink);
-      font-size: 0.83rem;
-      font-weight: 700;
-      border: 1px solid var(--border);
-      transition: transform 0.2s var(--ease), background-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+      transition: color 0.18s var(--ease), background-color 0.18s var(--ease);
       white-space: nowrap;
     }
 
-    .pill-btn:hover {
+    .icon-btn:hover {
       background: var(--ochre-soft);
       color: var(--ochre-ink);
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-1);
     }
 
-    .icon-pill-btn {
-      width: 40px;
+    .icon-btn-sq {
+      width: 36px;
       padding: 0;
     }
 
     /* ----------------------------------------------------------
-       Illustrated Hero Section
+       Airy, Minimal Hero
     ---------------------------------------------------------- */
+    .hero-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+
     .hero {
-      padding: 2.5rem 0 1.75rem;
+      position: relative;
+      z-index: 2;
+      padding: 4.5rem 0 1.25rem;
+      text-align: center;
     }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      gap: 2rem;
-      align-items: center;
+    .hero-scene {
+      display: block;
+      width: 100%;
+      height: clamp(110px, 16vw, 195px);
+      margin-top: 0.75rem;
+      pointer-events: none;
+      user-select: none;
     }
 
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.36rem 0.9rem;
-      border-radius: 999px;
-      background: var(--sage-soft);
-      color: var(--sage-ink);
+    .hero-sky-accent {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
       font-size: 0.78rem;
-      font-weight: 760;
-      width: fit-content;
-      margin-bottom: 1.15rem;
+      font-weight: 780;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 1.1rem;
     }
 
     .hero-title {
-      font-size: clamp(2.45rem, 5vw, 3.85rem);
+      font-size: clamp(2.35rem, 4.9vw, 3.7rem);
       font-weight: 900;
-      line-height: 1.03;
+      line-height: 1.08;
       letter-spacing: -0.04em;
       color: var(--ink);
+      max-width: 22ch;
+      margin: 0 auto;
     }
 
     .c-sky { color: var(--sky); }
     .c-sage { color: var(--sage); }
     .c-coral { color: var(--coral); }
-    .c-ochre { color: var(--ochre); }
 
     .hero-copy {
-      font-size: clamp(1rem, 1.45vw, 1.1rem);
+      font-size: clamp(1rem, 1.5vw, 1.1rem);
       color: var(--ink-soft);
-      line-height: 1.66;
-      max-width: 50ch;
-      margin: 1.15rem 0 1.85rem;
+      line-height: 1.68;
+      max-width: 52ch;
+      margin: 1.35rem auto 2.1rem;
     }
 
     .hero-ctas {
       display: flex;
+      justify-content: center;
       flex-wrap: wrap;
       gap: 0.7rem;
-      margin-bottom: 1.85rem;
+      margin-bottom: 2rem;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.48rem;
-      height: 46px;
+      gap: 0.45rem;
+      height: 44px;
       padding: 0 1.35rem;
       border-radius: 999px;
       font-size: 0.9rem;
-      font-weight: 720;
+      font-weight: 700;
       transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background-color 0.2s var(--ease);
       white-space: nowrap;
     }
 
     .btn:hover {
       transform: translateY(-2px);
-      box-shadow: var(--shadow-2);
+      box-shadow: var(--shadow-1);
     }
 
     .btn-sky { background: var(--sky); color: #ffffff; }
     .btn-sage { background: var(--sage-soft); color: var(--sage-ink); }
     .btn-soft { background: var(--surface-soft); color: var(--ink); border: 1px solid var(--border); }
     .btn-coral { background: var(--coral); color: #ffffff; }
-    .btn-sm { height: 40px; padding: 0 1.05rem; font-size: 0.84rem; }
+    .btn-sm { height: 38px; padding: 0 1rem; font-size: 0.82rem; }
 
-    .hero-stats {
+    .hero-meta {
       display: flex;
+      justify-content: center;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 0.65rem;
+      gap: 0.5rem 1rem;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      font-weight: 600;
     }
 
-    .mini-stat {
-      display: inline-flex;
-      align-items: baseline;
-      gap: 0.4rem;
-      padding: 0.42rem 0.85rem;
-      border-radius: 14px;
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-
-    .mini-stat strong {
-      font-size: 1.08rem;
-      font-weight: 900;
+    .hero-meta strong {
+      color: var(--ink);
+      font-weight: 800;
       font-variant-numeric: tabular-nums;
     }
 
-    .ms-sky { background: var(--sky-soft); color: var(--sky-ink); }
-    .ms-coral { background: var(--coral-soft); color: var(--coral-ink); }
-    .ms-ochre { background: var(--ochre-soft); color: var(--ochre-ink); }
-
-    .hero-art-card {
-      background: #ffffff;
-      border-radius: 28px;
-      padding: 0.75rem;
-      border: 1.5px solid var(--border-soft);
-      box-shadow: var(--shadow-1);
-      overflow: hidden;
-      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
-    }
-
-    .hero-art-card img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: 20px;
-    }
-
-    /* Unified smooth hover lift across ALL cards */
-    .hero-art-card:hover,
-    .flag-card:hover,
-    .pad-card:hover,
-    .slot-card:hover,
-    .tool-card:hover,
-    .about-card:hover,
-    .contact-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-2);
+    .meta-dot {
+      opacity: 0.4;
+      user-select: none;
     }
 
     /* ----------------------------------------------------------
-       Section Divider & Headers
+       Sections & Dashed Separators
     ---------------------------------------------------------- */
     .dash-sep {
       border-top: 1.5px dashed var(--border);
-      margin: 1.25rem 0 0;
     }
 
     section {
-      padding: 2.5rem 0 1.35rem;
+      padding: 3.75rem 0;
     }
 
     .sec-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 1.45rem;
-      flex-wrap: wrap;
+      margin-bottom: 2rem;
     }
 
     .sec-tag {
       display: inline-block;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 800;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--sage);
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.35rem;
     }
 
     .sec-title {
-      font-size: clamp(1.75rem, 3.2vw, 2.3rem);
+      font-size: clamp(1.65rem, 3vw, 2.15rem);
       font-weight: 900;
       letter-spacing: -0.035em;
-      line-height: 1.08;
+      line-height: 1.12;
     }
 
     .sec-sub {
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       color: var(--ink-soft);
-      max-width: 54ch;
-      margin-top: 0.3rem;
+      max-width: 52ch;
+      margin-top: 0.4rem;
     }
 
     /* ----------------------------------------------------------
-       Section 01: Flagship 1M Math LLM + Illustration
+       Section 01: Flagship 1M Math LLM + Scratchpad
     ---------------------------------------------------------- */
     .lab-grid {
       display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
-      gap: 1.15rem;
-      align-items: stretch;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 1.5rem;
+      align-items: center;
     }
 
-    .flag-card {
-      background: var(--bg-warm);
-      border: 1.5px solid var(--border-soft);
-      border-radius: 28px;
-      padding: 1.65rem;
-      box-shadow: var(--shadow-1);
+    .flag-content {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       gap: 1.15rem;
-      transition: transform 0.24s var(--ease), box-shadow 0.24s var(--ease);
-    }
-
-    .flag-art {
-      background: #ffffff;
-      border-radius: 20px;
-      overflow: hidden;
-      border: 1px solid var(--border-soft);
-    }
-
-    .flag-art img {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-height: 220px;
-      object-fit: contain;
     }
 
     .flag-chip {
       display: inline-flex;
-      padding: 0.28rem 0.72rem;
+      padding: 0.26rem 0.72rem;
       border-radius: 999px;
       background: var(--ochre-soft);
       color: var(--ochre-ink);
       font-size: 0.74rem;
-      font-weight: 800;
+      font-weight: 780;
       width: fit-content;
     }
 
-    .flag-card h3 {
-      font-size: 1.55rem;
+    .flag-content h3 {
+      font-size: 1.5rem;
       font-weight: 880;
       letter-spacing: -0.03em;
-      line-height: 1.16;
-      margin-top: 0.55rem;
+      line-height: 1.18;
     }
 
     .flag-copy {
-      font-size: 0.94rem;
-      line-height: 1.62;
+      font-size: 0.96rem;
+      line-height: 1.66;
       color: var(--ink-soft);
-      margin-top: 0.45rem;
     }
 
-    .cap-row {
+    .spec-line {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.42rem;
+      gap: 0.35rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 680;
+      color: var(--ink-muted);
+      padding-top: 0.15rem;
     }
 
-    .cap-pill {
-      font-size: 0.76rem;
-      font-weight: 740;
-      padding: 0.32rem 0.72rem;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--ink-soft);
-      font-variant-numeric: tabular-nums;
+    .spec-line span::before {
+      content: "• ";
+      color: var(--ochre);
+    }
+
+    .spec-line span:first-child::before {
+      content: "";
     }
 
     .flag-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 0.6rem;
+      padding-top: 0.25rem;
     }
 
-    /* Scratchpad Register */
+    /* Scratchpad Console */
     .pad-card {
       background: var(--pad-bg);
       color: var(--pad-text);
-      border-radius: 28px;
+      border-radius: 22px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      border: 1.5px solid var(--border-soft);
       box-shadow: var(--shadow-1);
-      transition: transform 0.24s var(--ease), box-shadow 0.24s var(--ease);
     }
 
     .pad-top {
       background: var(--pad-bar);
-      padding: 0.88rem 1.15rem;
+      padding: 0.78rem 1.05rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -535,8 +500,8 @@
     }
 
     .pad-title {
-      font-size: 0.8rem;
-      font-weight: 780;
+      font-size: 0.78rem;
+      font-weight: 760;
       color: #f0c268;
       letter-spacing: 0.02em;
     }
@@ -544,17 +509,17 @@
     .seg-tabs {
       display: inline-flex;
       background: rgba(255, 255, 255, 0.08);
-      padding: 0.2rem;
+      padding: 0.18rem;
       border-radius: 999px;
-      gap: 0.14rem;
+      gap: 0.12rem;
     }
 
     .seg-tab {
       font-family: var(--mono);
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 700;
       color: var(--pad-muted);
-      padding: 0.3rem 0.68rem;
+      padding: 0.28rem 0.62rem;
       border-radius: 999px;
       transition: background-color 0.18s var(--ease), color 0.18s var(--ease);
     }
@@ -565,15 +530,14 @@
     }
 
     .pad-body {
-      padding: 1.3rem 1.25rem;
+      padding: 1.25rem 1.15rem;
       font-family: var(--mono);
-      font-size: 0.79rem;
-      line-height: 1.75;
+      font-size: 0.78rem;
+      line-height: 1.78;
       white-space: pre;
       overflow-x: auto;
-      flex: 1;
       font-variant-numeric: tabular-nums;
-      min-height: 250px;
+      min-height: 215px;
     }
 
     .tok-in { color: #ffffff; font-weight: 700; }
@@ -581,66 +545,42 @@
     .tok-out { color: #f0c268; font-weight: 800; }
 
     .pad-foot {
-      padding: 0.72rem 1.2rem;
+      padding: 0.68rem 1.15rem;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       color: var(--pad-muted);
     }
 
-    /* Secondary Goal Slots */
-    .slots-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
-      margin-top: 1rem;
-    }
-
-    .slot-card {
-      background: var(--bg-warm);
-      border: 1.5px dashed var(--border);
-      border-radius: 22px;
-      padding: 1.25rem 1.45rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      box-shadow: var(--shadow-1);
-      transition: transform 0.24s var(--ease), box-shadow 0.24s var(--ease);
-    }
-
-    .slot-card h4 { font-size: 1rem; font-weight: 800; letter-spacing: -0.02em; }
-    .slot-card p { font-size: 0.86rem; color: var(--ink-soft); margin-top: 0.22rem; }
-
     /* ----------------------------------------------------------
-       Section 02: 7 Tool Cards with Chunky Illustrated Numerals
+       Section 02: Single-File Toolkit (Clean Ruled List)
     ---------------------------------------------------------- */
     .toolbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.85rem;
-      margin-bottom: 1.35rem;
+      margin-bottom: 1.25rem;
       flex-wrap: wrap;
     }
 
     .chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
+      gap: 0.4rem;
     }
 
     .chip {
-      height: 38px;
-      padding: 0 0.98rem;
+      height: 36px;
+      padding: 0 0.9rem;
       border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 680;
+      font-size: 0.82rem;
+      font-weight: 660;
       background: var(--surface-soft);
       color: var(--ink-soft);
-      border: 1px solid var(--border-soft);
+      border: 1px solid transparent;
       transition: all 0.18s var(--ease);
     }
 
@@ -649,13 +589,13 @@
 
     .search-pill {
       position: relative;
-      flex: 0 1 280px;
-      min-width: 220px;
+      flex: 0 1 240px;
+      min-width: 190px;
     }
 
     .search-pill svg {
       position: absolute;
-      left: 0.95rem;
+      left: 0.85rem;
       top: 50%;
       transform: translateY(-50%);
       color: var(--ink-muted);
@@ -664,14 +604,14 @@
 
     .search-input {
       width: 100%;
-      height: 44px;
-      padding: 0 1.05rem 0 2.55rem;
+      height: 38px;
+      padding: 0 0.9rem 0 2.3rem;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--bg-warm);
       color: var(--ink);
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       outline: none;
       transition: box-shadow 0.2s var(--ease), background-color 0.2s var(--ease);
     }
@@ -679,81 +619,80 @@
     .search-input::placeholder { color: var(--ink-muted); }
     .search-input:focus { background: var(--surface); box-shadow: 0 0 0 2px var(--sky); }
 
-    .tools-grid {
+    .tools-list {
+      background: var(--bg-warm);
+      border: 1px solid var(--border-soft);
+      border-radius: 24px;
+      overflow: hidden;
+    }
+
+    .tool-row {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.05rem;
+      grid-template-columns: 52px 1fr auto;
+      align-items: center;
+      gap: 1.15rem;
+      padding: 1.1rem 1.35rem;
+      transition: background-color 0.18s var(--ease);
     }
 
-    .tool-card {
+    .tool-row + .tool-row {
+      border-top: 1px dashed var(--border);
+    }
+
+    .tool-row:hover {
       background: var(--surface);
-      border: 1.5px solid var(--border-soft);
-      border-radius: 26px;
-      padding: 1.35rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 1.05rem;
-      box-shadow: var(--shadow-1);
-      transition: transform 0.24s var(--ease), box-shadow 0.24s var(--ease);
     }
 
-    .tool-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 0.5rem;
-    }
-
-    /* Chunky illustrated gouache numeral art */
     .num-art {
-      width: 66px;
-      height: 66px;
+      width: 48px;
+      height: 48px;
       flex-shrink: 0;
+      display: block;
+    }
+
+    .tool-info {
+      min-width: 0;
+    }
+
+    .tool-title-line {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.18rem;
+    }
+
+    .tool-title-line h3 {
+      font-size: 1.05rem;
+      font-weight: 840;
+      letter-spacing: -0.02em;
     }
 
     .cat-tag {
-      font-size: 0.73rem;
-      font-weight: 760;
-      padding: 0.3rem 0.72rem;
+      font-size: 0.7rem;
+      font-weight: 720;
+      padding: 0.18rem 0.58rem;
       border-radius: 999px;
       background: var(--surface-soft);
-      color: var(--ink-soft);
-    }
-
-    .tool-card h3 {
-      font-size: 1.2rem;
-      font-weight: 860;
-      letter-spacing: -0.025em;
-      margin-bottom: 0.36rem;
+      color: var(--ink-muted);
     }
 
     .tool-desc {
       font-size: 0.89rem;
       color: var(--ink-soft);
-      line-height: 1.54;
-      margin-bottom: 0.55rem;
-    }
-
-    .tool-meta {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--sand);
+      line-height: 1.48;
     }
 
     .tool-btn {
-      width: 100%;
+      flex-shrink: 0;
     }
 
     .empty-state {
-      grid-column: 1 / -1;
       text-align: center;
       padding: 2.5rem 1rem;
-      border-radius: 22px;
-      background: var(--bg-warm);
       color: var(--ink-muted);
-      font-weight: 650;
+      font-weight: 640;
+      font-size: 0.92rem;
     }
 
     /* ----------------------------------------------------------
@@ -761,49 +700,46 @@
     ---------------------------------------------------------- */
     .about-grid {
       display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 1.1rem;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 1.25rem;
+      align-items: stretch;
     }
 
     .about-card {
       background: var(--sage-soft);
       color: var(--sage-ink);
-      border-radius: 28px;
-      padding: 1.95rem;
-      border: 1px solid var(--border-soft);
-      box-shadow: var(--shadow-1);
+      border-radius: 24px;
+      padding: 1.85rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 1.15rem;
-      transition: transform 0.24s var(--ease), box-shadow 0.24s var(--ease);
     }
 
-    .about-card h3 { font-size: 1.48rem; font-weight: 880; letter-spacing: -0.03em; }
-    .about-card p { font-size: 0.96rem; line-height: 1.66; opacity: 0.92; max-width: 54ch; }
+    .about-card h3 {
+      font-size: 1.32rem;
+      font-weight: 860;
+      letter-spacing: -0.025em;
+    }
 
-    .value-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-    .v-pill {
-      font-size: 0.78rem;
+    .about-card p {
+      font-size: 0.95rem;
+      line-height: 1.66;
+      opacity: 0.92;
+      max-width: 50ch;
+    }
+
+    .about-values {
+      font-size: 0.8rem;
       font-weight: 740;
-      padding: 0.34rem 0.78rem;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.65);
-      color: var(--sage-ink);
+      opacity: 0.82;
     }
-    html[data-theme="dark"] .v-pill { background: rgba(0, 0, 0, 0.28); }
 
-    .contact-card {
-      background: var(--bg-warm);
-      border: 1.5px solid var(--border-soft);
-      border-radius: 28px;
-      padding: 1.45rem;
-      box-shadow: var(--shadow-1);
+    .contact-list {
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 0.6rem;
-      transition: transform 0.24s var(--ease), box-shadow 0.24s var(--ease);
+      gap: 0.55rem;
     }
 
     .contact-row {
@@ -811,13 +747,13 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      padding: 0.85rem 1rem;
+      padding: 0.9rem 1.1rem;
       border-radius: 16px;
-      background: var(--surface);
+      background: var(--bg-warm);
       border: 1px solid var(--border-soft);
       font-size: 0.9rem;
       font-weight: 700;
-      transition: background-color 0.18s var(--ease), transform 0.18s var(--ease);
+      transition: background-color 0.18s var(--ease), color 0.18s var(--ease), transform 0.18s var(--ease);
     }
 
     .contact-row:hover {
@@ -826,18 +762,26 @@
       transform: translateX(3px);
     }
 
-    .contact-left { display: inline-flex; align-items: center; gap: 0.65rem; }
-    .contact-sub { font-family: var(--mono); font-size: 0.75rem; opacity: 0.78; }
+    .contact-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .contact-sub {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      opacity: 0.72;
+    }
 
     /* ----------------------------------------------------------
-       Footer (3-column clean bar)
+       Minimal Footer
     ---------------------------------------------------------- */
     footer {
-      margin-top: 2.5rem;
-      padding: 1.65rem 0 2.5rem;
+      padding: 1.75rem 0 2.75rem;
       border-top: 1.5px dashed var(--border);
-      font-size: 0.86rem;
-      font-weight: 680;
+      font-size: 0.84rem;
+      font-weight: 640;
       color: var(--ink-muted);
     }
 
@@ -849,8 +793,19 @@
       flex-wrap: wrap;
     }
 
-    .footer-link { color: var(--sky); font-weight: 760; transition: opacity 0.15s ease; }
-    .footer-link:hover { opacity: 0.76; }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .footer-link {
+      color: var(--sky);
+      font-weight: 720;
+      transition: opacity 0.15s ease;
+    }
+
+    .footer-link:hover { opacity: 0.75; }
 
     /* ----------------------------------------------------------
        Dialog & Snackbar
@@ -875,21 +830,21 @@
 
     .dialog {
       width: 100%;
-      max-width: 490px;
+      max-width: 470px;
       background: var(--surface);
       color: var(--ink);
-      border-radius: 26px;
-      padding: 1.65rem;
+      border-radius: 24px;
+      padding: 1.55rem;
       box-shadow: var(--shadow-2);
       transform: translateY(10px) scale(0.98);
       transition: transform 0.2s var(--ease);
     }
 
     .dialog-backdrop.open .dialog { transform: translateY(0) scale(1); }
-    .dialog h3 { font-size: 1.25rem; font-weight: 860; margin-bottom: 0.7rem; }
-    .dialog-body { font-size: 0.92rem; line-height: 1.6; color: var(--ink-soft); }
+    .dialog h3 { font-size: 1.2rem; font-weight: 860; margin-bottom: 0.65rem; }
+    .dialog-body { font-size: 0.91rem; line-height: 1.6; color: var(--ink-soft); }
     .code-box {
-      margin: 0.9rem 0;
+      margin: 0.85rem 0;
       padding: 0.85rem 1rem;
       border-radius: 14px;
       background: var(--pad-bg);
@@ -900,7 +855,7 @@
       white-space: pre-wrap;
       word-break: break-word;
     }
-    .dialog-foot { display: flex; justify-content: flex-end; gap: 0.55rem; margin-top: 1.2rem; }
+    .dialog-foot { display: flex; justify-content: flex-end; gap: 0.55rem; margin-top: 1.15rem; }
 
     .snackbar {
       position: fixed;
@@ -909,7 +864,7 @@
       transform: translateX(-50%) translateY(16px);
       background: var(--ink);
       color: var(--bg);
-      padding: 0.62rem 1.18rem;
+      padding: 0.58rem 1.15rem;
       border-radius: 999px;
       font-size: 0.84rem;
       font-weight: 700;
@@ -922,19 +877,36 @@
     .snackbar.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     /* Responsive */
-    @media (max-width: 960px) {
-      .hero-grid,
+    @media (max-width: 820px) {
       .lab-grid,
-      .about-grid { grid-template-columns: 1fr; }
-      .tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 3.5rem 0 3rem;
+      }
+      section {
+        padding: 3rem 0;
+      }
     }
 
-    @media (max-width: 680px) {
+    @media (max-width: 600px) {
       .nav-center { display: none; }
-      .tools-grid,
-      .slots-grid { grid-template-columns: 1fr; }
       .search-pill { flex: 1 1 100%; }
-      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .tool-row {
+        grid-template-columns: 44px 1fr;
+        gap: 0.75rem 0.9rem;
+        padding: 1rem;
+      }
+      .num-art { width: 42px; height: 42px; }
+      .tool-btn {
+        grid-column: 1 / -1;
+        width: 100%;
+      }
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
     }
   </style>
 </head>
@@ -949,94 +921,117 @@
       </a>
 
       <nav class="nav-center" aria-label="Primary navigation">
-        <a href="#projects" class="nav-pill">Projects</a>
-        <a href="#toolkit" class="nav-pill">Toolkit</a>
-        <a href="#about" class="nav-pill">About</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#toolkit" class="nav-link">Toolkit</a>
+        <a href="#about" class="nav-link">About</a>
       </nav>
 
       <div class="nav-right">
-        <button type="button" class="pill-btn" id="themeToggle" aria-label="Toggle light and dark theme">
-          <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle light and dark theme">
+          <svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
           <span id="themeLabel">Dark</span>
         </button>
-        <a href="https://github.com/g-dev-stack" target="_blank" rel="noopener" class="pill-btn icon-pill-btn" aria-label="Visit Gokul's GitHub profile" title="GitHub @g-dev-stack">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+        <a href="https://github.com/g-dev-stack" target="_blank" rel="noopener" class="icon-btn icon-btn-sq" aria-label="Visit Gokul's GitHub profile" title="GitHub @g-dev-stack">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
         </a>
       </div>
     </div>
   </header>
 
-  <main id="top" class="container">
+  <div id="top" class="hero-wrap">
+    <!-- Subtle floating sun & clouds matching the numeral SVG style -->
+    <svg class="hero-sky-accent" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+      <!-- Warm gouache sun -->
+      <circle cx="945" cy="112" r="64" fill="var(--sun-halo)" />
+      <circle cx="945" cy="112" r="36" fill="var(--sun-fill)" opacity="0.92" />
 
-    <!-- Illustrated Hero -->
-    <section class="hero" aria-label="Introduction">
-      <div class="hero-grid">
-        <div>
-          <span class="hero-badge">Field Notes &middot; Open Source &middot; Offline-First</span>
-          <h1 class="hero-title">
-            <span class="c-sky">Tiny AI</span> models &amp;<br />
-            <span class="c-coral">handcrafted</span> <span class="c-sage">offline</span> tools.
-          </h1>
-          <p class="hero-copy">
-            I train compact math models from scratch to explore pure arithmetic reasoning—and build friendly, single-file HTML utilities that replace bloated, paid, or tracking-heavy websites.
-          </p>
+      <!-- Soft rounded clouds -->
+      <g fill="var(--cloud-fill)" opacity="0.88">
+        <path d="M148 138 a22 22 0 0 1 36 -12 a28 28 0 0 1 52 5 a20 20 0 0 1 10 35 h-98 a16 16 0 0 1 0 -28 z" />
+        <path d="M832 162 a18 18 0 0 1 30 -10 a24 24 0 0 1 44 5 a16 16 0 0 1 8 29 h-82 a13 13 0 0 1 0 -24 z" />
+        <path d="M302 72 a14 14 0 0 1 24 -8 a18 18 0 0 1 32 4 a12 12 0 0 1 6 22 h-62 a10 10 0 0 1 0 -18 z" opacity="0.72" />
+      </g>
 
-          <div class="hero-ctas">
-            <a href="#projects" class="btn btn-sky">Explore Projects &rarr;</a>
-            <a href="#toolkit" class="btn btn-sage">Browse 7 Tools</a>
-          </div>
+      <!-- Tiny gouache accent dots -->
+      <circle cx="248" cy="196" r="5" fill="var(--sky-dot)" opacity="0.4" />
+      <circle cx="918" cy="212" r="4" fill="var(--sage)" opacity="0.35" />
+      <circle cx="1062" cy="166" r="6" fill="var(--sun-fill)" opacity="0.55" />
+    </svg>
 
-          <div class="hero-stats" aria-label="Quick numbers">
-            <span class="mini-stat ms-sky"><strong>1M</strong> math LLM params</span>
-            <span class="mini-stat ms-coral"><strong>7</strong> single-file tools</span>
-            <span class="mini-stat ms-ochre"><strong>0</strong> ads or trackers</span>
-          </div>
-        </div>
+    <section class="hero container" aria-label="Introduction">
+      <span class="hero-eyebrow">Open Source &middot; Offline-First</span>
+      <h1 class="hero-title">
+        <span class="c-sky">Tiny AI</span> models &amp;<br />
+        <span class="c-coral">handcrafted</span> <span class="c-sage">offline</span> tools.
+      </h1>
+      <p class="hero-copy">
+        I train compact math models from scratch for pure arithmetic reasoning—and build single-file HTML utilities that replace bloated, ad-heavy websites.
+      </p>
 
-        <div class="hero-art-card">
-        </div>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn btn-sky">Explore Projects &rarr;</a>
+        <a href="#toolkit" class="btn btn-sage">Browse 7 Tools</a>
+      </div>
+
+      <div class="hero-meta" aria-label="Quick numbers">
+        <span><strong>1M</strong> math LLM params</span>
+        <span class="meta-dot" aria-hidden="true">&middot;</span>
+        <span><strong>7</strong> single-file tools</span>
+        <span class="meta-dot" aria-hidden="true">&middot;</span>
+        <span><strong>0</strong> ads or trackers</span>
       </div>
     </section>
 
+    <!-- Layered wavy gouache plain fields leading into Chapter 01 -->
+    <svg class="hero-scene" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 112 Q210 58 460 106 T960 94 T1440 108 V200 H0 Z" fill="var(--hill-far)" />
+      <path d="M0 132 Q260 88 560 132 T1120 112 T1440 130 V200 H0 Z" fill="var(--hill-mid)" />
+      <path d="M0 156 Q220 120 480 152 T980 136 T1440 158 V200 H0 Z" fill="var(--hill-near)" opacity="0.88" />
+      <path d="M0 176 Q320 148 680 176 T1440 166 V200 H0 Z" fill="var(--hill-front)" opacity="0.58" />
+      <!-- Subtle field highlight ribbon -->
+      <path d="M0 182 Q280 162 620 184 T1440 176 V200 H0 Z" fill="#ffffff" opacity="0.16" />
+      <!-- Subtle gouache field dots -->
+      <circle cx="195" cy="146" r="3.5" fill="#ffffff" opacity="0.5" />
+      <circle cx="212" cy="152" r="2.2" fill="var(--sun-fill)" opacity="0.8" />
+      <circle cx="1215" cy="138" r="3.5" fill="#ffffff" opacity="0.48" />
+      <circle cx="1234" cy="144" r="2.2" fill="var(--coral)" opacity="0.55" />
+    </svg>
+  </div>
+
+  <main class="container">
+
     <div class="dash-sep"></div>
 
-    <!-- Section 01: Featured Research & Career Projects -->
+    <!-- Section 01: Featured Research Project -->
     <section id="projects" aria-labelledby="projects-heading">
       <div class="sec-head">
-        <div>
-          <span class="sec-tag">Chapter 01 &middot; Research &amp; Career</span>
-          <h2 class="sec-title" id="projects-heading">Featured <span class="c-sky">Projects</span></h2>
-          <p class="sec-sub">Small, focused engineering experiments built from the ground up.</p>
-        </div>
+        <span class="sec-tag">Chapter 01</span>
+        <h2 class="sec-title" id="projects-heading">Featured <span class="c-sky">Project</span></h2>
+        <p class="sec-sub">Small, focused engineering built from the ground up.</p>
       </div>
 
       <div class="lab-grid">
-        <article class="flag-card">
-          <div class="flag-art">
-          </div>
+        <div class="flag-content">
+          <span class="flag-chip">Flagship Research</span>
+          <h3>1M-Parameter Arithmetic Math LLM</h3>
+          <p class="flag-copy">
+            A tiny transformer trained strictly on math and logic—<strong>no English vocabulary</strong>, just pure arithmetic equations. It solves multi-digit problems by writing out its own scratchpad first.
+          </p>
 
-          <div>
-            <span class="flag-chip">Flagship Research</span>
-            <h3>1M-Parameter Arithmetic Math LLM</h3>
-            <p class="flag-copy">
-              A tiny transformer trained strictly on math and logic—<strong>no English vocabulary</strong>, just pure arithmetic equations. It solves multi-digit math by writing out its own scratchpad first.
-            </p>
-          </div>
-
-          <div class="cap-row" aria-label="Supported operations">
-            <span class="cap-pill">&le;10-digit + / &minus;</span>
-            <span class="cap-pill">&le;5&times;5 multiply</span>
-            <span class="cap-pill">10-digit &divide; 3-digit</span>
-            <span class="cap-pill">Self scratchpad</span>
+          <div class="spec-line" aria-label="Supported operations">
+            <span>&le;10-digit + / &minus;</span>
+            <span>&le;5&times;5 multiply</span>
+            <span>10-digit &divide; 3-digit</span>
+            <span>Self scratchpad</span>
           </div>
 
           <div class="flag-actions">
             <button type="button" class="btn btn-coral btn-sm" id="mathRepoBtn">View Repository</button>
             <button type="button" class="btn btn-soft btn-sm" id="mathSpecBtn">Model Breakdown</button>
           </div>
-        </article>
+        </div>
 
-        <!-- Scratchpad Console -->
+        <!-- Interactive Scratchpad Console -->
         <div class="pad-card" aria-label="Interactive scratchpad preview">
           <div class="pad-top">
             <span class="pad-title">Scratchpad Preview</span>
@@ -1053,35 +1048,16 @@
           </div>
         </div>
       </div>
-
-      <div class="slots-grid">
-        <article class="slot-card">
-          <div>
-            <h4>Next Career / Goal Project</h4>
-            <p>Open slot for your next AI, systems, or engineering milestone.</p>
-          </div>
-          <button type="button" class="btn btn-soft btn-sm" data-slot="02">Edit</button>
-        </article>
-        <article class="slot-card">
-          <div>
-            <h4>Open-Source Experiment</h4>
-            <p>Pin a favorite weekend build, script, or benchmark from GitHub.</p>
-          </div>
-          <button type="button" class="btn btn-soft btn-sm" data-slot="03">Edit</button>
-        </article>
-      </div>
     </section>
 
     <div class="dash-sep"></div>
 
-    <!-- Section 02: 7 Illustrated Tool Cards -->
+    <!-- Section 02: 7 Single-File Tools (Clean Ruled List) -->
     <section id="toolkit" aria-labelledby="toolkit-heading">
       <div class="sec-head">
-        <div>
-          <span class="sec-tag" style="color:var(--coral);">Chapter 02 &middot; Offline Utilities</span>
-          <h2 class="sec-title" id="toolkit-heading">Single-File <span class="c-coral">Toolkit</span></h2>
-          <p class="sec-sub">7 lightweight, privacy-first HTML tools that replace bloated or paid websites.</p>
-        </div>
+        <span class="sec-tag" style="color:var(--coral);">Chapter 02</span>
+        <h2 class="sec-title" id="toolkit-heading">Single-File <span class="c-coral">Toolkit</span></h2>
+        <p class="sec-sub">7 lightweight, privacy-first HTML tools that run completely locally.</p>
       </div>
 
       <div class="toolbar">
@@ -1093,12 +1069,12 @@
         </div>
 
         <label class="search-pill" aria-label="Search tools">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <input type="search" id="toolSearch" class="search-input" placeholder="Search tools..." autocomplete="off" />
         </label>
       </div>
 
-      <div class="tools-grid" id="toolsGrid"></div>
+      <div class="tools-list" id="toolsList"></div>
     </section>
 
     <div class="dash-sep"></div>
@@ -1106,32 +1082,25 @@
     <!-- Section 03: About & Connect -->
     <section id="about" aria-labelledby="about-heading">
       <div class="sec-head">
-        <div>
-          <span class="sec-tag" style="color:var(--teal);">Chapter 03 &middot; Philosophy</span>
-          <h2 class="sec-title" id="about-heading">About &amp; <span class="c-sage">Connect</span></h2>
-        </div>
+        <span class="sec-tag" style="color:var(--teal);">Chapter 03</span>
+        <h2 class="sec-title" id="about-heading">About &amp; <span class="c-sage">Connect</span></h2>
       </div>
 
       <div class="about-grid">
         <article class="about-card">
           <div>
             <h3>Why single-file &amp; offline?</h3>
-            <p style="margin-top:0.65rem;">
-              Everyday tools shouldn't demand a login, dump ads on your screen, or upload private files to a stranger's server. Each utility here ships as one standalone HTML file—while my research projects explore how far small, focused AI models can go.
+            <p style="margin-top:0.55rem;">
+              Everyday tools shouldn't demand a login, dump ads on your screen, or upload private files to a stranger's server. Each utility ships as one standalone HTML file—while my research explores how far small, focused AI models can go.
             </p>
           </div>
-          <div class="value-pills">
-            <span class="v-pill">No Accounts</span>
-            <span class="v-pill">Zero Uploads</span>
-            <span class="v-pill">Free Forever</span>
-            <span class="v-pill">Open Source</span>
-          </div>
+          <div class="about-values">No Accounts &middot; Zero Uploads &middot; Free Forever &middot; Open Source</div>
         </article>
 
-        <div class="contact-card" aria-label="Contact links">
+        <div class="contact-list" aria-label="Contact links">
           <a href="https://github.com/g-dev-stack" target="_blank" rel="noopener" class="contact-row">
             <span class="contact-left">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
               <span>GitHub</span>
             </span>
             <span class="contact-sub">@g-dev-stack</span>
@@ -1139,7 +1108,7 @@
 
           <button type="button" class="contact-row" data-contact="linkedin">
             <span class="contact-left">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
               <span>LinkedIn</span>
             </span>
             <span class="contact-sub">Profile</span>
@@ -1147,7 +1116,7 @@
 
           <button type="button" class="contact-row" data-contact="email">
             <span class="contact-left">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
               <span>Email</span>
             </span>
             <span class="contact-sub">Direct</span>
@@ -1161,8 +1130,10 @@
   <footer>
     <div class="container footer-inner">
       <span>&copy; 2026 Gokul</span>
-      <a href="https://github.com/g-dev-stack/g-dev-stack.github.io" target="_blank" rel="noopener" class="footer-link">Page Repository &nearr;</a>
-      <a href="#top" class="footer-link">Back to top &uarr;</a>
+      <div class="footer-links">
+        <a href="https://github.com/g-dev-stack/g-dev-stack.github.io" target="_blank" rel="noopener" class="footer-link">Page Repository &nearr;</a>
+        <a href="#top" class="footer-link">Back to top &uarr;</a>
+      </div>
     </div>
   </footer>
 
@@ -1226,7 +1197,7 @@
       }
     };
 
-    /* Builds a chunky illustrated SVG numeral masked with warm gouache scenes */
+    /* Chunky illustrated SVG numeral masked with warm gouache scenes */
     function numeralSvg(num, palette) {
       const id = `clipNum${num}`;
       return `
@@ -1254,8 +1225,7 @@
         name: "Image Resizer",
         category: "Files & PDF",
         repoUrl: "https://github.com/g-dev-stack/A-Basic-Image-Resizer",
-        desc: "Resize, crop, and compress images right inside your browser with zero uploads or watermarks.",
-        replaces: "Replaces bloated converters",
+        desc: "Resize, crop, and compress images in your browser with zero uploads or watermarks.",
         palette: { bg: "#8ec1e6", shape1: "#f1cf77", shape2: "M0 52 Q22 42 40 52 T80 50 V80 H0Z", shape3: "M0 64 Q30 56 80 68 V80 H0Z", cx: 56, cy: 20, r: 14 },
         btnBg: "var(--sky-soft)", btnColor: "var(--sky-ink)"
       },
@@ -1265,7 +1235,6 @@
         category: "Files & PDF",
         repoUrl: "https://github.com/g-dev-stack/A-Basic-PDF-Editor",
         desc: "Merge, split, reorder, and annotate PDF documents locally with complete privacy.",
-        replaces: "Replaces paid PDF suites",
         palette: { bg: "#a7c986", shape1: "#d2735c", shape2: "M0 48 Q25 60 50 44 T80 48 V80 H0Z", shape3: "M0 66 Q40 55 80 64 V80 H0Z", cx: 22, cy: 52, r: 22 },
         btnBg: "var(--sage-soft)", btnColor: "var(--sage-ink)"
       },
@@ -1275,7 +1244,6 @@
         category: "Productivity",
         repoUrl: "https://github.com/g-dev-stack/A-Basic-QR-Generator",
         desc: "Generate crisp, downloadable QR codes instantly—no sign-ups, ads, or expiring links.",
-        replaces: "Replaces ad-heavy QR sites",
         palette: { bg: "#f1cf77", shape1: "#5b97c7", shape2: "M0 44 Q20 34 45 48 T80 42 V80 H0Z", shape3: "M0 62 Q28 70 80 58 V80 H0Z", cx: 24, cy: 24, r: 16 },
         btnBg: "var(--ochre-soft)", btnColor: "var(--ochre-ink)"
       },
@@ -1284,8 +1252,7 @@
         name: "Resume Builder",
         category: "Productivity",
         repoUrl: "https://github.com/g-dev-stack/A-Basic-Resume-Builder",
-        desc: "Build clean, ATS-friendly resumes privately and export to PDF with zero download paywall.",
-        replaces: "Replaces paywalled builders",
+        desc: "Build clean, ATS-friendly resumes privately and export to PDF with zero paywall.",
         palette: { bg: "#e8b49e", shape1: "#638b46", shape2: "M0 50 Q25 38 50 54 T80 46 V80 H0Z", shape3: "M0 66 Q38 58 80 66 V80 H0Z", cx: 56, cy: 36, r: 18 },
         btnBg: "var(--coral-soft)", btnColor: "var(--coral-ink)"
       },
@@ -1295,7 +1262,6 @@
         category: "Security",
         repoUrl: "https://github.com/g-dev-stack/A-Basic-File-Encryptor",
         desc: "Encrypt and decrypt files locally in your browser with full privacy and zero uploads.",
-        replaces: "Replaces untrusted web tools",
         palette: { bg: "#79beb7", shape1: "#d1962b", shape2: "M0 54 Q26 42 54 54 T80 48 V80 H0Z", shape3: "M0 66 Q30 56 80 68 V80 H0Z", cx: 40, cy: 24, r: 15 },
         btnBg: "var(--teal-soft)", btnColor: "var(--teal-ink)"
       },
@@ -1305,7 +1271,6 @@
         category: "Security",
         repoUrl: "https://github.com/g-dev-stack/A-Basic-Password-Generator",
         desc: "Create strong, customizable random passwords offline—never sent over any network.",
-        replaces: "Replaces ad-filled generators",
         palette: { bg: "#c9a87d", shape1: "#4a8ac0", shape2: "M0 46 Q24 58 48 44 T80 50 V80 H0Z", shape3: "M0 64 Q40 54 80 66 V80 H0Z", cx: 58, cy: 22, r: 17 },
         btnBg: "var(--sand-soft)", btnColor: "var(--sand-ink)"
       },
@@ -1314,8 +1279,7 @@
         name: "Text and Diff Tool",
         category: "Productivity",
         repoUrl: "https://github.com/g-dev-stack/A-Basic-Text-and-Diff-Tool",
-        desc: "Compare two blocks of text or code side by side offline to spot every change instantly.",
-        replaces: "Replaces cloud diff checkers",
+        desc: "Compare two blocks of text or code side by side offline to spot every change.",
         palette: { bg: "#89b79f", shape1: "#cd5f4a", shape2: "M0 52 Q24 40 48 52 T80 46 V80 H0Z", shape3: "M0 64 Q36 72 80 60 V80 H0Z", cx: 28, cy: 30, r: 16 },
         btnBg: "var(--sage-soft)", btnColor: "var(--sage-ink)"
       }
@@ -1457,48 +1421,37 @@ Divide     : Up to 10-digit dividend / 3-digit divisor</div>
       );
     });
 
-    document.querySelectorAll("[data-slot]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        openModal(
-          `Customize Slot ${btn.dataset.slot}`,
-          `<p>Replace this placeholder card with your next career, AI, or open-source project—title, short pitch, and GitHub link.</p>`,
-          [{ label: "Got it", cls: "btn-sky", onClick: closeModal }]
-        );
-      });
-    });
-
-    /* Tools Grid */
+    /* Tools List */
     function renderTools() {
-      const grid = document.getElementById("toolsGrid");
+      const listEl = document.getElementById("toolsList");
       const q = searchTerm.trim().toLowerCase();
       const list = TOOLS.filter((t) => {
         const okCat = activeCat === "All" || t.category === activeCat;
-        const okQ = !q || t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q) || t.replaces.toLowerCase().includes(q);
+        const okQ = !q || t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q) || t.category.toLowerCase().includes(q);
         return okCat && okQ;
       });
 
-      grid.innerHTML = "";
+      listEl.innerHTML = "";
       if (!list.length) {
-        grid.innerHTML = `<div class="empty-state">No tools match your search. Try another filter.</div>`;
+        listEl.innerHTML = `<div class="empty-state">No tools match your search. Try another filter.</div>`;
         return;
       }
 
       list.forEach((t) => {
-        const card = document.createElement("article");
-        card.className = "tool-card";
-        card.innerHTML = `
-          <div>
-            <div class="tool-head">
-              ${numeralSvg(t.num, t.palette)}
+        const row = document.createElement("article");
+        row.className = "tool-row";
+        row.innerHTML = `
+          ${numeralSvg(t.num, t.palette)}
+          <div class="tool-info">
+            <div class="tool-title-line">
+              <h3>${t.name}</h3>
               <span class="cat-tag">${t.category}</span>
             </div>
-            <h3>${t.name}</h3>
             <p class="tool-desc">${t.desc}</p>
-            <div class="tool-meta">${t.replaces}</div>
           </div>
-          <a href="${t.repoUrl}" target="_blank" rel="noopener" class="btn btn-sm tool-btn" style="background:${t.btnBg};color:${t.btnColor};">Go to Repo &rarr;</a>
+          <a href="${t.repoUrl}" target="_blank" rel="noopener" class="btn btn-sm tool-btn" style="background:${t.btnBg};color:${t.btnColor};">Repo &rarr;</a>
         `;
-        grid.appendChild(card);
+        listEl.appendChild(row);
       });
     }
 
